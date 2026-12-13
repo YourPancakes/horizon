@@ -34,13 +34,18 @@ impl PaletteIndex {
     }
 
     #[inline]
-    fn slot(&self, value: u32, value_at: &impl Fn(usize) -> u32) -> usize {
+    fn home(&self, value: u32) -> usize {
         // Fx's integer mix keeps nearby and widely spaced state ids apart.
         let hash = u64::from(value)
             .wrapping_mul(0xf135_7aea_2e62_a9c5)
             .rotate_left(26);
+        hash as usize & (self.slots.len() - 1)
+    }
+
+    #[inline]
+    fn slot(&self, value: u32, value_at: &impl Fn(usize) -> u32) -> usize {
         let mask = self.slots.len() - 1;
-        let mut slot = hash as usize & mask;
+        let mut slot = self.home(value);
         loop {
             let entry = self.slots[slot];
             if entry == 0 || value_at(usize::from(entry - 1)) == value {
@@ -73,29 +78,31 @@ impl PaletteIndex {
     }
 
     /// Removes `value` before the caller overwrites or reuses its palette slot.
-    /// The remaining probe cluster is reinserted so its entries remain visible
-    /// through the cleared slot. There are no tombstones to accumulate during
-    /// repeated block replacements.
+    /// Entries whose probe path crosses the hole move back into it. The scan
+    /// continues to an empty slot, including past entries already at home.
+    /// There are no tombstones to accumulate during repeated replacements.
     pub fn remove(&mut self, value: u32, value_at: impl Fn(usize) -> u32) -> Option<usize> {
-        let mut slot = self.slot(value, &value_at);
-        let removed = self.slots[slot];
+        let mut hole = self.slot(value, &value_at);
+        let removed = self.slots[hole];
         if removed == 0 {
             return None;
         }
-        self.slots[slot] = 0;
-        self.len -= 1;
         let mask = self.slots.len() - 1;
+        let mut slot = hole;
         loop {
             slot = (slot + 1) & mask;
             let entry = self.slots[slot];
             if entry == 0 {
                 break;
             }
-            self.slots[slot] = 0;
-            self.len -= 1;
-            let id = usize::from(entry - 1);
-            self.insert(id, value_at(id), &value_at);
+            let home = self.home(value_at(usize::from(entry - 1)));
+            if (hole.wrapping_sub(home) & mask) < (slot.wrapping_sub(home) & mask) {
+                self.slots[hole] = entry;
+                hole = slot;
+            }
         }
+        self.slots[hole] = 0;
+        self.len -= 1;
         Some(usize::from(removed - 1))
     }
 }
@@ -150,6 +157,18 @@ mod tests {
                 );
             }
         }
+
+        // Zero is at its home bucket between two colliding entries. Deletion
+        // must scan past it to retain the entry displaced across the wrap.
+        let palette = [26, 0, 37];
+        let mut index = PaletteIndex::new(8);
+        for (id, &value) in palette.iter().enumerate() {
+            index.insert(id, value, |id| palette[id]);
+        }
+        assert_eq!(index.remove(26, |id| palette[id]), Some(0));
+        assert_eq!(index.get(26, |id| palette[id]), None);
+        assert_eq!(index.get(0, |id| palette[id]), Some(1));
+        assert_eq!(index.get(37, |id| palette[id]), Some(2));
 
         let mut random = 0x7f4a_7c15_9e37_79b9u64;
         let mut next = || {

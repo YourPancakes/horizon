@@ -224,6 +224,10 @@ fn baseline_set(
     if old == state {
         return Ok(old);
     }
+    // This reference mutates the fields directly and deliberately does not
+    // maintain production lookup metadata.
+    section.last = LastState::EMPTY;
+    section.lookup = None;
     // Dead slots stay in `palette` but are on the free list: the old map
     // removed them, so only live entries count for either lookup.
     let old_id = section
@@ -317,6 +321,8 @@ fn reference_fill_run(
     air: BlockStateId,
 ) -> io::Result<u16> {
     section.lookup = None;
+    section.last = LastState::EMPTY;
+    let mut last = None;
     if !(0..16).contains(&x)
         || !(0..16).contains(&z)
         || len <= 0
@@ -332,8 +338,7 @@ fn reference_fill_run(
     if old == air {
         added += 1;
     }
-    let Some(id) = baseline_id_in(&section.palette, &section.counts, &mut section.last, state)
-    else {
+    let Some(id) = baseline_id_in(&section.palette, &section.counts, &mut last, state) else {
         return Ok(added);
     };
     let Some(storage) = section.storage.as_mut() else {
@@ -354,14 +359,13 @@ fn reference_fill_run(
         }
         if section.counts[old_id as usize] == 0 {
             section.free.push(old_id);
-            if section.last == Some((old_state, old_id)) {
-                section.last = None;
+            if last == Some((old_state, old_id)) {
+                last = None;
             }
         }
     }
     if section.counts[id as usize] == 4096 {
         section.palette = vec![state];
-        section.last = Some((state, 0));
         section.counts = vec![4096];
         section.free.clear();
         section.storage = None;
@@ -387,7 +391,7 @@ fn assert_blocks(section: &BlockSection<'_>, reference: &BlockSection<'_>, what:
     for index in 0..4096 {
         assert_eq!(
             section.state(index),
-            reference.state(index),
+            baseline_get(reference, index).unwrap(),
             "{what}: block {index}"
         );
     }
@@ -438,7 +442,7 @@ fn fill_run_and_set_match_reference_across_palette_widths() {
                 let what = format!("distinct {distinct} step {step} set {index}");
                 assert_eq!(
                     section.set(index, state).unwrap(),
-                    reference.set(index, state).unwrap(),
+                    baseline_set(&mut reference, index, state).unwrap(),
                     "{what}"
                 );
                 assert_fields(&section, &reference, &what);
@@ -587,6 +591,131 @@ fn lookups_do_not_revive_freed_palette_slots() {
 }
 
 #[test]
+fn reintroduced_states_survive_reuse_of_their_retired_slots() {
+    let registry = benchmark_registry(64);
+    for edits in [
+        vec![(1, 0), (2, 0), (100, 1), (101, 33), (102, 1)],
+        vec![(1, 0), (2, 0), (3, 1), (100, 33), (101, 34), (102, 1)],
+        vec![
+            (1, 0),
+            (2, 0),
+            (100, 1),
+            (100, 0),
+            (3, 1),
+            (101, 33),
+            (102, 34),
+            (103, 1),
+        ],
+    ] {
+        let mut section = BlockSection::uniform(BlockStateId(0), &registry).unwrap();
+        let mut reference = BlockSection::uniform(BlockStateId(0), &registry).unwrap();
+        for i in 1..33 {
+            section.set(i, BlockStateId(i as u32)).unwrap();
+            baseline_set(&mut reference, i, BlockStateId(i as u32)).unwrap();
+        }
+        // Retire A, then B. Reintroduce A either into B's free slot or by
+        // replacing a singleton. Reusing A's old slot must keep the current
+        // live A mapping, including on the subsequent write of A.
+        for (step, (index, value)) in edits.into_iter().enumerate() {
+            let state = BlockStateId(value);
+            assert_eq!(
+                section.set(index, state).unwrap(),
+                baseline_set(&mut reference, index, state).unwrap()
+            );
+            let what = format!("reintroduced state, step {step}");
+            assert_fields(&section, &reference, &what);
+            assert_blocks(&section, &reference, &what);
+            // Duplicate live slots can read correctly while changing the
+            // saved palette, so compare the complete NBT as well as cells.
+            assert_eq!(section.to_nbt().unwrap(), reference.to_nbt().unwrap());
+        }
+    }
+}
+
+#[test]
+fn rejected_writes_preserve_cells_saved_data_and_heap_usage() {
+    let registry = benchmark_registry(64);
+    for (distinct, warm) in [
+        (1usize, false),
+        (2, false),
+        (16, false),
+        (17, false),
+        (17, true),
+        (33, false),
+        (33, true),
+        (64, true),
+    ] {
+        let mut section = BlockSection::uniform(BlockStateId(0), &registry).unwrap();
+        let mut reference = BlockSection::uniform(BlockStateId(0), &registry).unwrap();
+        for i in 1..distinct {
+            section.set(i, BlockStateId(i as u32)).unwrap();
+            baseline_set(&mut reference, i, BlockStateId(i as u32)).unwrap();
+        }
+        if warm {
+            section.set(200, BlockStateId(1)).unwrap();
+            baseline_set(&mut reference, 200, BlockStateId(1)).unwrap();
+        }
+        let saved = section.to_nbt().unwrap();
+        let heap = section.heap_bytes();
+        // The 17- and 33-state fixtures also reject invalid requests before a
+        // cold index could allocate. Include a singleton replacement target,
+        // and simultaneous invalid index/state to check error precedence.
+        for (index, value) in [
+            (4096, 0),
+            (4096, 64),
+            (usize::MAX, 64),
+            (0, 64),
+            (distinct - 1, 64),
+            (4096, u32::MAX),
+            (0, u32::MAX),
+            (distinct - 1, u32::MAX),
+        ] {
+            let actual = section.set(index, BlockStateId(value)).unwrap_err();
+            let expected = baseline_set(&mut reference, index, BlockStateId(value)).unwrap_err();
+            assert_eq!(actual.kind(), expected.kind());
+            assert_eq!(actual.to_string(), expected.to_string());
+            assert_eq!(section.heap_bytes(), heap);
+            assert_eq!(section.to_nbt().unwrap(), saved);
+            assert_fields(&section, &reference, "rejected write");
+        }
+        for index in [0, distinct - 1, 4095] {
+            let state = baseline_get(&reference, index).unwrap();
+            assert_eq!(section.set(index, state).unwrap(), state);
+        }
+        assert_eq!(section.heap_bytes(), heap);
+        assert_eq!(section.to_nbt().unwrap(), saved);
+        assert_blocks(&section, &reference, "rejected writes preserve cells");
+    }
+}
+
+#[test]
+fn cached_states_preserve_full_width_values_and_every_section_id() {
+    let mut values = vec![0, u32::MAX, 0x5555_5555];
+    for bit in 0..32 {
+        values.push(1u32 << bit);
+        values.push(!(1u32 << bit));
+    }
+    for id in 0..4096 {
+        for &value in &values {
+            let state = BlockStateId(value);
+            let other = BlockStateId(value ^ (1u32 << (id % 32)));
+            let mut last = LastState::EMPTY;
+            assert_eq!(last.id_for(state), None);
+            last = LastState::new(state, id);
+            assert_eq!(last.id_for(state), Some(id));
+            assert_eq!(last.id_for(other), None);
+            last.clear_if(state, (id + 1) % 4096);
+            assert_eq!(last.id_for(state), Some(id));
+            last.clear_if(other, id);
+            assert_eq!(last.id_for(state), Some(id));
+            last.clear_if(state, id);
+            assert_eq!(last.id_for(state), None);
+            assert_eq!(last.id_for(other), None);
+        }
+    }
+}
+
+#[test]
 fn large_section_recycling_and_compaction_preserve_cells_and_saved_data() {
     let registry = benchmark_registry(2048);
     let mut section = BlockSection::uniform(BlockStateId(0), &registry).unwrap();
@@ -614,7 +743,7 @@ fn large_section_recycling_and_compaction_preserve_cells_and_saved_data() {
         if step % 701 == 0 {
             assert_eq!(section.to_nbt().unwrap(), reference.to_nbt().unwrap());
             section.compact().unwrap();
-            reference.compact().unwrap();
+            baseline_section_compact(&mut reference).unwrap();
         }
     }
     assert_eq!(section.to_nbt().unwrap(), reference.to_nbt().unwrap());
@@ -626,6 +755,25 @@ fn large_section_recycling_and_compaction_preserve_cells_and_saved_data() {
     assert!(section.set(4096, BlockStateId(0)).is_err());
     assert!(section.set(0, BlockStateId(2048)).is_err());
     assert_eq!(section.to_nbt().unwrap(), unchanged);
+    // Repeated writes to one cached target retire every remaining state. The
+    // final uniform collapse must preserve the scalar reference's saved data.
+    for i in 0..4096 {
+        assert_eq!(
+            section.set(i, BlockStateId(0)).unwrap(),
+            baseline_set(&mut reference, i, BlockStateId(0)).unwrap()
+        );
+    }
+    assert_fields(
+        &section,
+        &reference,
+        "cached writes collapse a large section",
+    );
+    assert_blocks(
+        &section,
+        &reference,
+        "cached writes collapse a large section",
+    );
+    assert_eq!(section.to_nbt().unwrap(), reference.to_nbt().unwrap());
 }
 
 #[test]
@@ -834,21 +982,22 @@ fn baseline_paletted_compact(container: &mut PalettedContainer) -> io::Result<()
 }
 
 fn baseline_section_compact(section: &mut BlockSection<'_>) -> io::Result<()> {
-    let values: Vec<_> = (0..4096).map(|i| section.get(i).unwrap()).collect();
+    let values: Vec<_> = (0..4096)
+        .map(|i| baseline_get(section, i).unwrap())
+        .collect();
     section.palette.clear();
-    section.last = None;
+    section.last = LastState::EMPTY;
     section.lookup = None;
     section.counts.clear();
     section.free.clear();
+    let mut last = None;
     for state in &values {
-        if let Some(id) =
-            baseline_id_in(&section.palette, &section.counts, &mut section.last, *state)
-        {
+        if let Some(id) = baseline_id_in(&section.palette, &section.counts, &mut last, *state) {
             section.counts[id as usize] += 1;
         } else {
             section.palette.push(*state);
             section.counts.push(1);
-            section.last = Some((*state, section.palette.len() as u32 - 1));
+            last = Some((*state, section.palette.len() as u32 - 1));
         }
     }
     let bits = bits_for_palette(section.palette.len(), 4);

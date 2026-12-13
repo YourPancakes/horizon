@@ -391,6 +391,12 @@ fn run(case: &Case, repeats: usize, rounds: usize) -> Value {
         assert_eq!(actual.old_sum, first.old_sum, "{} return values", case.name);
         assert_eq!(actual.values, first.values, "{} final cells", case.name);
         assert_eq!(actual.wire, first.wire, "{} resident wire", case.name);
+        assert_eq!(
+            (actual.initial_heap, actual.warm_heap, actual.final_heap),
+            (first.initial_heap, first.warm_heap, first.final_heap),
+            "{} heap use changed between samples",
+            case.name
+        );
     }
     let times: Vec<_> = samples.iter().map(|sample| sample.ns).collect();
     let middle = median(&mut times.clone());
@@ -417,6 +423,7 @@ fn run(case: &Case, repeats: usize, rounds: usize) -> Value {
 fn main() -> Result<(), Box<dyn Error>> {
     let (mut as_json, mut repeats, mut rounds) = (false, 7usize, 16usize);
     let mut filter = String::new();
+    let mut exact = None;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -424,21 +431,23 @@ fn main() -> Result<(), Box<dyn Error>> {
             "--repeats" => repeats = args.next().ok_or("--repeats needs a count")?.parse()?,
             "--rounds" => rounds = args.next().ok_or("--rounds needs a count")?.parse()?,
             "--filter" => filter = args.next().ok_or("--filter needs a substring")?,
+            "--case" => exact = Some(args.next().ok_or("--case needs an exact case name")?),
             "--help" | "-h" => {
                 println!(
-                    "Usage: paletted_mutation_bench [--json] [--repeats 1..101] [--rounds 1..4096] [--filter TEXT]"
+                    "Usage: paletted_mutation_bench [--json] [--repeats 1..101] [--rounds 1..1048576] [--filter TEXT] [--case NAME]"
                 );
                 return Ok(());
             }
             _ => return Err(format!("unknown argument: {arg}").into()),
         }
     }
-    if !(1..=101).contains(&repeats) || !(1..=4096).contains(&rounds) {
-        return Err("repeats must be in 1..=101 and rounds in 1..=4096".into());
+    if !(1..=101).contains(&repeats) || !(1..=1_048_576).contains(&rounds) {
+        return Err("repeats must be in 1..=101 and rounds in 1..=1048576".into());
     }
     let modes: Vec<_> = cases()
         .iter()
         .filter(|case| case.name.contains(&filter))
+        .filter(|case| exact.as_ref().is_none_or(|name| case.name == *name))
         .map(|case| run(case, repeats, rounds))
         .collect();
     if modes.is_empty() {

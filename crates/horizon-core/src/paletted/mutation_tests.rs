@@ -100,6 +100,14 @@ fn edits_keep_exact_wire_order_through_every_growth_threshold() {
     for strategy in [Strategy::blocks(32), Strategy::biomes(32)] {
         let mut actual = PalettedContainer::new(strategy, u32::MAX);
         let mut model = Model::new(strategy, u32::MAX);
+        // Uniform writes still count as writes, including at counter wrap.
+        // The first real edit must retain the original value in every other
+        // cell and grow to the strategy's first resident width.
+        actual.identity.edits = u32::MAX;
+        let uid = actual.stamp().0;
+        assert_eq!(actual.set(0, u32::MAX), model.set(0, u32::MAX));
+        assert_eq!(actual.stamp(), (uid, 0));
+        model.assert_matches(&actual);
         let mut random = 0xb5ad_4ece_da1c_e2a9;
         let mut edits = Vec::new();
         // Keep every introduced value alive, crossing every local width.
@@ -216,6 +224,10 @@ fn edited_large_palette_clones_are_independent_and_keep_save_results() {
     for _ in 0..64 {
         original.set(4095, 133);
     }
+    original.identity.edits = u32::MAX;
+    let uid = original.stamp().0;
+    assert_eq!(original.set(4095, 133), 133);
+    assert_eq!(original.stamp(), (uid, 0));
     let snapshot = original.clone();
     let before = snapshot.pack();
     let mut edited = snapshot.clone();
@@ -231,4 +243,51 @@ fn edited_large_palette_clones_are_independent_and_keep_save_results() {
     // Each clone owns its edit identity, independent of copied write state.
     assert_ne!(snapshot.stamp().0, original.stamp().0);
     assert_ne!(edited.stamp().0, snapshot.stamp().0);
+
+    // Every edit below starts from a fresh clone. Duplicate aliases straddle
+    // four-entry boundaries, and lengths 17..=23 include tails of all sizes.
+    // Check raw IDs as well as values: untouched aliases must stay untouched.
+    let strategy = Strategy::blocks(32);
+    for len in 17..=23 {
+        let mut palette: Vec<_> = (0..len)
+            .map(|id| (id as u32).wrapping_mul(0x9e37_79b9))
+            .collect();
+        palette[4] = palette[3];
+        palette[16] = palette[15];
+        let ids: Vec<_> = (0..strategy.entries()).map(|i| (i % len) as u32).collect();
+        let words = encode(5, &ids);
+        let mut original =
+            PalettedContainer::from_wire(strategy, 5, palette.clone(), words.clone()).unwrap();
+        for _ in 0..64 {
+            assert_eq!(original.set(1, palette[1]), palette[1]);
+        }
+        let original_stamp = original.stamp();
+        let before = original.pack();
+        for value in palette.iter().copied().chain(std::iter::once(u32::MAX)) {
+            let mut edited = original.clone();
+            let stamp = edited.stamp();
+            assert_ne!(stamp.0, original_stamp.0);
+            assert_eq!(stamp.1, 0);
+            let mut expected_palette = palette.clone();
+            let expected_id = match palette.iter().position(|&entry| entry == value) {
+                Some(id) => id,
+                None => {
+                    expected_palette.push(value);
+                    palette.len()
+                }
+            };
+            let mut expected_ids = ids.clone();
+            let cell = strategy.entries() - 1;
+            assert_eq!(edited.set(cell, value), palette[ids[cell] as usize]);
+            expected_ids[cell] = expected_id as u32;
+            let (bits, actual_palette, actual_words) = edited.to_wire();
+            assert_eq!(bits, 5);
+            assert_eq!(actual_palette, expected_palette);
+            assert_eq!(actual_words, encode(5, &expected_ids));
+            assert_eq!(edited.stamp(), (stamp.0, 1));
+        }
+        assert_eq!(original.to_wire(), (5, palette, words.as_slice()));
+        assert_eq!(original.stamp(), original_stamp);
+        assert_eq!(original.pack(), before);
+    }
 }

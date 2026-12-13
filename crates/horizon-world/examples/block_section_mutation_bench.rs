@@ -44,27 +44,34 @@ fn registry() -> BlockRegistry {
 
 #[derive(Clone, Copy)]
 enum Work {
-    Writes,
+    Writes { runs: bool },
+    FirstValue,
     Fill,
     Runs,
     Recycle,
+    Collapse { runs: bool },
     Read,
 }
 impl Work {
     fn label(self) -> &'static str {
         match self {
-            Self::Writes => "random_writes",
+            Self::Writes { runs: false } => "random_writes",
+            Self::Writes { runs: true } => "value_runs",
+            Self::FirstValue => "first_value_writes",
             Self::Fill => "fill",
             Self::Runs => "fill_run",
             Self::Recycle => "recycle",
+            Self::Collapse { runs: false } => "collapse",
+            Self::Collapse { runs: true } => "collapse_runs",
             Self::Read => "read",
         }
     }
     fn operation(self) -> &'static str {
         match self {
-            Self::Writes | Self::Recycle => "set",
+            Self::Writes { .. } | Self::FirstValue | Self::Recycle => "set",
             Self::Fill => "fill_section",
             Self::Runs => "fill_run_8",
+            Self::Collapse { .. } => "clear_section",
             Self::Read => "get",
         }
     }
@@ -120,7 +127,7 @@ impl Case {
         }
         let mut random = 0x2545_f491_4f6c_dd1du64;
         (0..4096)
-            .map(|_| {
+            .map(|i| {
                 random = random
                     .wrapping_mul(6_364_136_223_846_793_005)
                     .wrapping_add(1);
@@ -128,28 +135,59 @@ impl Case {
                 random = random
                     .wrapping_mul(6_364_136_223_846_793_005)
                     .wrapping_add(1);
-                (
-                    at,
-                    BlockStateId(((random >> 32) as usize % self.distinct) as u32),
-                )
+                let ordinal = if matches!(self.work, Work::FirstValue) {
+                    0
+                } else if matches!(self.work, Work::Writes { runs: true }) {
+                    i / 32 % self.distinct
+                } else {
+                    (random >> 32) as usize % self.distinct
+                };
+                (at, BlockStateId(ordinal as u32))
             })
             .collect()
+    }
+
+    fn clear_return_per_section(&self) -> Option<u64> {
+        match self.work {
+            Work::Collapse { runs: false } => {
+                Some(self.initial().iter().map(|value| u64::from(value.0)).sum())
+            }
+            Work::Collapse { runs: true } => {
+                // Filling air over air counts the top cell only. Each column
+                // is visited once, so its top still has its initial value.
+                Some(
+                    self.initial()[15 * 256..]
+                        .iter()
+                        .filter(|v| v.0 == 0)
+                        .count() as u64,
+                )
+            }
+            _ => None,
+        }
     }
 }
 
 fn cases() -> Vec<Case> {
     let mut cases = Vec::new();
-    for distinct in [1, 4, 16, 32, 64, 128, 256, 1024] {
-        cases.push(Case::new(distinct, Work::Writes));
+    for distinct in [1, 2, 3, 4, 8, 15, 16, 32, 33, 64, 128, 256, 1024] {
+        cases.push(Case::new(distinct, Work::Writes { runs: false }));
     }
-    for distinct in [4, 16, 64, 256, 1024] {
+    for distinct in [16, 256] {
+        cases.push(Case::new(distinct, Work::FirstValue));
+        cases.push(Case::new(distinct, Work::Writes { runs: true }));
+    }
+    for distinct in [2, 4, 8, 16, 64, 256, 1024] {
         cases.push(Case::new(distinct, Work::Fill));
     }
-    for distinct in [4, 16, 32, 64, 128, 256, 1024] {
+    for distinct in [2, 4, 8, 16, 32, 33, 64, 128, 256, 1024] {
         cases.push(Case::new(distinct, Work::Runs));
     }
-    for distinct in [16, 64, 256, 1024] {
+    for distinct in [4, 8, 16, 64, 256, 1024] {
         cases.push(Case::new(distinct, Work::Recycle));
+    }
+    for distinct in [16, 256, 1024] {
+        cases.push(Case::new(distinct, Work::Collapse { runs: false }));
+        cases.push(Case::new(distinct, Work::Collapse { runs: true }));
     }
     for distinct in [16, 64, 256] {
         cases.push(Case::new(distinct, Work::Read));
@@ -174,6 +212,28 @@ fn digests(section: &BlockSection<'_>) -> (String, String) {
     )
 }
 
+fn uniform_zero_nbt() -> Tag {
+    // Literal expected saved representation, independent of BlockSection.
+    Tag::compound([(
+        "palette",
+        Tag::List(vec![Tag::compound([(
+            "id",
+            Tag::String("bench:block_0".into()),
+        )])]),
+    )])
+}
+
+fn verify_clear(section: &BlockSection<'_>, expected_nbt: &Tag) {
+    for at in 0..ENTRIES {
+        assert_eq!(section.get(at).unwrap(), BlockStateId(0), "clear cell {at}");
+    }
+    assert_eq!(
+        &section.to_nbt().unwrap(),
+        expected_nbt,
+        "complete uniform NBT"
+    );
+}
+
 struct Sample {
     ns: f64,
     operations: usize,
@@ -191,7 +251,7 @@ fn sample(case: &Case, registry: &BlockRegistry, rounds: usize) -> Sample {
     let mut elapsed = 0.0;
     let operations;
     match case.work {
-        Work::Writes | Work::Recycle => {
+        Work::Writes { .. } | Work::FirstValue | Work::Recycle => {
             let start = Instant::now();
             for _ in 0..rounds {
                 for &(at, value) in black_box(&writes) {
@@ -261,6 +321,52 @@ fn sample(case: &Case, registry: &BlockRegistry, rounds: usize) -> Sample {
             }
             operations = rounds * 8;
         }
+        Work::Collapse { runs } => {
+            let expected_nbt = uniform_zero_nbt();
+            for _ in 0..rounds {
+                // Fresh mixed fixtures and their validation stay outside the
+                // timer. Every measured clear retires states and storage.
+                let mut sections: Vec<_> = (0..8).map(|_| case.template(registry)).collect();
+                let start = Instant::now();
+                for container in black_box(&mut sections) {
+                    if runs {
+                        for column in 0..256 {
+                            returned_sum = returned_sum.wrapping_add(u64::from(
+                                container
+                                    .fill_run(
+                                        column % 16,
+                                        0,
+                                        column / 16,
+                                        16,
+                                        BlockStateId(0),
+                                        BlockStateId(0),
+                                    )
+                                    .unwrap(),
+                            ));
+                        }
+                    } else {
+                        for at in 0..ENTRIES {
+                            returned_sum = returned_sum.wrapping_add(u64::from(
+                                container.set(at, BlockStateId(0)).unwrap().0,
+                            ));
+                        }
+                    }
+                }
+                elapsed += start.elapsed().as_secs_f64() * 1e9;
+                for cleared in &sections {
+                    verify_clear(cleared, &expected_nbt);
+                }
+                section = sections.pop().unwrap();
+                black_box(sections);
+            }
+            operations = rounds * 8;
+            assert_eq!(
+                returned_sum,
+                case.clear_return_per_section().unwrap() * operations as u64,
+                "{} independent clear return sum",
+                case.name,
+            );
+        }
     }
     black_box(returned_sum);
     let (values, nbt) = digests(&section);
@@ -289,6 +395,16 @@ fn run(case: &Case, registry: &BlockRegistry, repeats: usize, rounds: usize) -> 
         );
         assert_eq!(actual.values, first.values, "{} final cells", case.name);
         assert_eq!(actual.nbt, first.nbt, "{} complete NBT", case.name);
+        assert_eq!(
+            actual.before_heap, first.before_heap,
+            "{} initial heap",
+            case.name
+        );
+        assert_eq!(
+            actual.after_heap, first.after_heap,
+            "{} final heap",
+            case.name
+        );
     }
     let times: Vec<_> = samples.iter().map(|sample| sample.ns).collect();
     json!({
@@ -300,6 +416,15 @@ fn run(case: &Case, registry: &BlockRegistry, repeats: usize, rounds: usize) -> 
         "returned_sum": format!("{:016x}", first.returned_sum),
         "values_digest": first.values,
         "nbt_digest": first.nbt,
+        "independent_clear_expectation": case.clear_return_per_section().map(|returned| {
+            let values = (0..ENTRIES).fold(BASIS, |h, _| hash(h, 0u32.to_le_bytes()));
+            let nbt = write_network(&uniform_zero_nbt(), Limits::default()).unwrap();
+            json!({
+                "returned_per_section": returned,
+                "values_digest": format!("{values:016x}"),
+                "nbt_digest": format!("{:016x}", hash(BASIS, nbt)),
+            })
+        }),
         "heap_bytes": {
             "storage_before": first.before_heap[0],
             "palette_before": first.before_heap[1],
@@ -312,6 +437,7 @@ fn run(case: &Case, registry: &BlockRegistry, repeats: usize, rounds: usize) -> 
 fn main() -> Result<(), Box<dyn Error>> {
     let (mut as_json, mut repeats, mut rounds) = (false, 7usize, 16usize);
     let mut filter = String::new();
+    let mut exact = None;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -319,22 +445,24 @@ fn main() -> Result<(), Box<dyn Error>> {
             "--repeats" => repeats = args.next().ok_or("--repeats needs a count")?.parse()?,
             "--rounds" => rounds = args.next().ok_or("--rounds needs a count")?.parse()?,
             "--filter" => filter = args.next().ok_or("--filter needs a substring")?,
+            "--case" => exact = Some(args.next().ok_or("--case needs an exact case name")?),
             "--help" | "-h" => {
                 println!(
-                    "Usage: block_section_mutation_bench [--json] [--repeats 1..101] [--rounds 1..256] [--filter TEXT]"
+                    "Usage: block_section_mutation_bench [--json] [--repeats 1..101] [--rounds 1..1048576] [--filter TEXT] [--case NAME]"
                 );
                 return Ok(());
             }
             _ => return Err(format!("unknown argument: {arg}").into()),
         }
     }
-    if !(1..=101).contains(&repeats) || !(1..=256).contains(&rounds) {
-        return Err("repeats must be in 1..=101 and rounds in 1..=256".into());
+    if !(1..=101).contains(&repeats) || !(1..=1_048_576).contains(&rounds) {
+        return Err("repeats must be in 1..=101 and rounds in 1..=1048576".into());
     }
     let registry = registry();
     let modes: Vec<_> = cases()
         .iter()
         .filter(|case| case.name.contains(&filter))
+        .filter(|case| exact.as_ref().is_none_or(|name| case.name == *name))
         .map(|case| run(case, &registry, repeats, rounds))
         .collect();
     if modes.is_empty() {

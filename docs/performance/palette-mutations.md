@@ -1,5 +1,7 @@
 # Indexed block and biome palette mutations
 
+This report describes the original optimization. The reconstructed regression follow-up has separate [validation and measurement status](palette-mutations/recovery.md); the measurements below do not describe that newer source.
+
 This change optimizes the two numeric section stores used by Horizon's engine:
 `horizon_core::paletted::PalettedContainer` and
 `horizon_world::chunk::BlockSection`. It changes storage work, with no change to

@@ -226,6 +226,7 @@ impl PackedStorage {
     /// `index`, which must keep one bit shift ([`fixed_shift`](Self::fixed_shift))
     /// and hold `value`. Its calls write `index - stride`, then `index - 2 *
     /// stride` and so on.
+    #[inline]
     pub fn word_run(&mut self, index: usize, stride: usize, value: u32) -> WordRun<'_> {
         debug_assert!(self.fixed_shift(stride) && u64::from(value) <= self.mask);
         let (word, shift) = self.slot(index);

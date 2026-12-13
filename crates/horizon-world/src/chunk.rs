@@ -4,7 +4,7 @@ pub use crate::block_state_properties::BlockProperties;
 use horizon_core::{
     paletted::PaletteIndex,
     position::{BlockPos, ChunkPos},
-    storage::PackedStorage,
+    storage::{PackedStorage, Slot},
     ticks::{ChunkTicks, SavedTick, TickTypeId},
 };
 use std::collections::HashMap;
@@ -487,28 +487,62 @@ impl ChunkData {
     }
 }
 
-/// Resident section: 4,096 blocks stored as numeric palette entries. Uniform
-/// sections have no word array; property strings live in the shared registry.
-/// Tiny palettes use a scan, with the last lookup cached for runs. Larger
-/// palettes use the same compact inverse index as resident block containers;
-/// only live slots are indexed because generation recycles unused slots.
+/// One cached live state and palette id. The high half retains every state
+/// bit; the low half holds id + 1, leaving zero for an empty cache. Section
+/// palette ids are at most 4095, so the two fields never overlap.
+#[derive(Clone, Copy, PartialEq, Eq)]
+#[repr(transparent)]
+struct LastState(u64);
+
+impl LastState {
+    const EMPTY: Self = Self(0);
+
+    #[inline]
+    fn new(state: BlockStateId, id: u32) -> Self {
+        debug_assert!(id < 4096);
+        Self((u64::from(state.0) << 32) | u64::from(id + 1))
+    }
+
+    #[inline]
+    fn id_for(self, state: BlockStateId) -> Option<u32> {
+        let encoded_id = self.0 as u32;
+        if encoded_id != 0 && (self.0 >> 32) as u32 == state.0 {
+            Some(encoded_id - 1)
+        } else {
+            None
+        }
+    }
+
+    #[inline]
+    fn clear_if(&mut self, state: BlockStateId, id: u32) {
+        if *self == Self::new(state, id) {
+            *self = Self::EMPTY;
+        }
+    }
+}
+
+/// Tiny palettes use a scalar scan. The indexed specialization may retain
+/// mappings for retired slots while their values are unchanged; counts decide
+/// whether a hit is live, and a dead hit is removed before that value is reused.
 #[inline(always)]
-fn id_in(
+fn id_in<const INDEXED: bool>(
     palette: &[BlockStateId],
     counts: &[u16],
-    last: &mut Option<(BlockStateId, u32)>,
+    last: &mut LastState,
     lookup: &mut Option<Box<PaletteIndex>>,
     state: BlockStateId,
 ) -> Option<u32> {
-    if let Some((seen, id)) = *last
-        && seen == state
-        && counts[id as usize] != 0
-    {
+    if let Some(id) = last.id_for(state) {
         return Some(id);
     }
-    let id = if palette.len() > 16 {
+    let id = if INDEXED {
         let index = lookup.get_or_insert_with(|| build_palette_index(palette, counts));
-        index.get(state.0, |i| palette[i].0)? as u32
+        let id = index.get(state.0, |i| palette[i].0)? as u32;
+        if counts[id as usize] == 0 {
+            index.remove(state.0, |i| palette[i].0);
+            return None;
+        }
+        id
     } else {
         // A dead slot is still on `free`; reviving it without removing it
         // there would let the next new state silently overwrite it.
@@ -517,7 +551,7 @@ fn id_in(
             .zip(counts)
             .position(|(&v, &count)| count != 0 && v == state)? as u32
     };
-    *last = Some((state, id));
+    *last = LastState::new(state, id);
     Some(id)
 }
 
@@ -547,12 +581,21 @@ fn int_or_zero(tag: &Tag, name: &str) -> i32 {
         _ => 0,
     }
 }
+#[cold]
 fn out_of_bounds() -> io::Error {
     invalid("section index out of bounds")
 }
+
+#[cold]
+fn invalid_state_id() -> io::Error {
+    invalid("state ID outside registry")
+}
+
+/// Resident section: 4,096 blocks stored as numeric palette entries. Uniform
+/// sections have no word array; property strings live in the shared registry.
 pub struct BlockSection<'r> {
     palette: Vec<BlockStateId>,
-    last: Option<(BlockStateId, u32)>,
+    last: LastState,
     lookup: Option<Box<PaletteIndex>>,
     counts: Vec<u16>,
     free: Vec<u32>,
@@ -587,7 +630,7 @@ impl<'r> BlockSection<'r> {
         }
         Ok(Self {
             palette: vec![state],
-            last: Some((state, 0)),
+            last: LastState::new(state, 0),
             lookup: None,
             counts: vec![4096],
             free: Vec::new(),
@@ -661,41 +704,91 @@ impl<'r> BlockSection<'r> {
     }
     pub fn set(&mut self, index: usize, state: BlockStateId) -> io::Result<BlockStateId> {
         if index >= 4096 {
-            return Err(invalid("section index out of bounds"));
+            return Err(out_of_bounds());
         }
-        if state.0 as usize >= self.registry.len() {
-            return Err(invalid("state ID outside registry"));
-        }
-        // A uniform section has one palette slot, all 4,096 blocks and no free
-        // slots, so a write either matches it or grows it to two states.
+        // Every stored state has already been validated against the immutable
+        // registry. Equal writes and live palette hits need no registry access.
         let Some(storage) = self.storage.as_ref() else {
-            debug_assert!(self.palette.len() == 1 && self.counts == [4096] && self.free.is_empty());
             let old = self.palette[0];
             if old == state {
                 return Ok(old);
             }
-            let bits = bits_for_palette(2, 4);
-            let mut storage = PackedStorage::new(bits, 4096).map_err(|e| invalid(e.to_string()))?;
-            storage.write(index, 1);
-            self.storage = Some(storage);
-            self.palette.push(state);
-            self.counts[0] = 4095;
-            self.counts.push(1);
-            self.last = Some((state, 1));
-            return Ok(old);
+            return self.grow_uniform(index, state);
         };
-        // The slot at `index` is the old state's id, so no palette lookup is
-        // needed for it; only the new state has to be resolved. Reading and
-        // writing that slot share one position computation; growing the palette
-        // re-packs the storage, which looks the position up again.
-        let mut slot = storage.slot_of(index);
+        // Reading and writing the same slot share one position computation;
+        // an appended state may repack the storage and recompute the slot.
+        let slot = storage.slot_of(index);
         let old_id = storage.read_at(slot);
         let old = self.palette[old_id as usize];
         if old == state {
             return Ok(old);
         }
-        let mut inserted = false;
-        let id = match id_in(
+        // Repeated writes already know the target id, including when a large
+        // palette is being cleared. Keep them outside the indexed call.
+        if let Some(id) = self.last.id_for(state) {
+            self.write_resolved(slot, old_id, id, state);
+            return Ok(old);
+        }
+        if self.palette.len() <= 16 {
+            self.set_nonuniform::<false>(index, slot, old_id, old, state)
+        } else {
+            self.set_indexed(index, slot, old_id, old, state)
+        }
+    }
+
+    #[inline]
+    fn validate_state(&self, state: BlockStateId) -> io::Result<()> {
+        if state.0 as usize >= self.registry.len() {
+            Err(invalid_state_id())
+        } else {
+            Ok(())
+        }
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn grow_uniform(&mut self, index: usize, state: BlockStateId) -> io::Result<BlockStateId> {
+        self.validate_state(state)?;
+        debug_assert!(self.palette.len() == 1 && self.counts == [4096] && self.free.is_empty());
+        let old = self.palette[0];
+        let mut storage =
+            PackedStorage::new(bits_for_palette(2, 4), 4096).map_err(|e| invalid(e.to_string()))?;
+        storage.write(index, 1);
+        self.storage = Some(storage);
+        self.palette.push(state);
+        self.counts[0] = 4095;
+        self.counts.push(1);
+        self.last = LastState::new(state, 1);
+        Ok(old)
+    }
+
+    #[inline(never)]
+    fn set_indexed(
+        &mut self,
+        index: usize,
+        slot: Slot,
+        old_id: u32,
+        old: BlockStateId,
+        state: BlockStateId,
+    ) -> io::Result<BlockStateId> {
+        self.set_nonuniform::<true>(index, slot, old_id, old, state)
+    }
+
+    #[inline(always)]
+    fn set_nonuniform<const INDEXED: bool>(
+        &mut self,
+        index: usize,
+        mut slot: Slot,
+        old_id: u32,
+        old: BlockStateId,
+        state: BlockStateId,
+    ) -> io::Result<BlockStateId> {
+        // A cold lookup can allocate. Reject an invalid incoming state before
+        // building an index, keeping even heap usage unchanged on errors.
+        if INDEXED && self.lookup.is_none() {
+            self.validate_state(state)?;
+        }
+        let id = match id_in::<INDEXED>(
             &self.palette,
             &self.counts,
             &mut self.last,
@@ -703,80 +796,112 @@ impl<'r> BlockSection<'r> {
             state,
         ) {
             Some(id) => id,
-            None if self.counts[old_id as usize] == 1 => {
-                // Replacing the last occurrence can reuse its slot without repacking.
-                if let Some(index) = &mut self.lookup {
-                    index.remove(old.0, |i| self.palette[i].0);
-                }
-                self.palette[old_id as usize] = state;
-                if let Some(index) = &mut self.lookup {
-                    index.insert(old_id as usize, state.0, |i| self.palette[i].0);
-                }
-                self.last = Some((state, old_id));
-                return Ok(old);
-            }
             None => {
-                inserted = true;
-                if let Some(id) = self.free.pop() {
+                self.validate_state(state)?;
+                if self.counts[old_id as usize] == 1 {
+                    // The last occurrence can reuse its own slot without
+                    // repacking. Remove its live mapping before overwriting it.
+                    if INDEXED && let Some(index) = &mut self.lookup {
+                        index.remove(old.0, |i| self.palette[i].0);
+                    }
+                    self.palette[old_id as usize] = state;
+                    if INDEXED && let Some(index) = &mut self.lookup {
+                        index.insert(old_id as usize, state.0, |i| self.palette[i].0);
+                    }
+                    self.last = LastState::new(state, old_id);
+                    return Ok(old);
+                }
+                let id = if let Some(id) = self.free.pop() {
+                    if INDEXED && let Some(index) = &mut self.lookup {
+                        let previous = self.palette[id as usize].0;
+                        // A retired value may now be live in a different slot.
+                        // Only discard the mapping that still names this slot.
+                        if index.get(previous, |i| self.palette[i].0) == Some(id as usize) {
+                            index.remove(previous, |i| self.palette[i].0);
+                        }
+                    }
                     self.palette[id as usize] = state;
-                    self.last = Some((state, id));
                     id
                 } else {
-                    let id = self.palette.len() as u32;
-                    let next_bits = bits_for_palette(self.palette.len() + 1, 4);
-                    if next_bits != self.bits() {
-                        let mut storage = PackedStorage::new(next_bits, 4096)
-                            .map_err(|e| invalid(e.to_string()))?;
-                        for i in 0..4096 {
-                            storage.write(i, self.storage.as_ref().unwrap().read(i));
-                        }
-                        slot = storage.slot_of(index);
-                        self.storage = Some(storage);
-                    }
-                    self.palette.push(state);
-                    self.counts.push(0);
-                    self.last = Some((state, id));
+                    let id = self.append_state(state)?;
+                    slot = self.storage.as_ref().unwrap().slot_of(index);
                     id
+                };
+                self.last = LastState::new(state, id);
+                if INDEXED {
+                    if self
+                        .lookup
+                        .as_ref()
+                        .is_some_and(|index| self.palette.len() > index.capacity())
+                    {
+                        // The next non-repeated lookup builds a larger index.
+                        self.lookup = None;
+                    } else if let Some(index) = &mut self.lookup {
+                        index.insert(id as usize, state.0, |i| self.palette[i].0);
+                    }
                 }
+                id
             }
         };
-        if inserted {
-            if self
-                .lookup
-                .as_ref()
-                .is_some_and(|index| self.palette.len() > index.capacity())
-            {
-                // The next non-repeated lookup rebuilds for the larger palette.
-                self.lookup = None;
-            } else if let Some(index) = &mut self.lookup {
-                index.insert(id as usize, state.0, |i| self.palette[i].0);
+        self.write_resolved(slot, old_id, id, state);
+        Ok(old)
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn append_state(&mut self, state: BlockStateId) -> io::Result<u32> {
+        let id = self.palette.len() as u32;
+        let next_bits = bits_for_palette(self.palette.len() + 1, 4);
+        if next_bits != self.bits() {
+            let mut storage =
+                PackedStorage::new(next_bits, 4096).map_err(|e| invalid(e.to_string()))?;
+            for i in 0..4096 {
+                storage.write(i, self.storage.as_ref().unwrap().read(i));
             }
+            self.storage = Some(storage);
         }
+        self.palette.push(state);
+        self.counts.push(0);
+        Ok(id)
+    }
+
+    #[inline]
+    fn write_resolved(&mut self, slot: Slot, old_id: u32, id: u32, state: BlockStateId) {
         self.storage.as_mut().unwrap().write_at(slot, id);
-        // Both counts are read once and written back once: the two checks below
-        // use the values this call produced.
         let old_count = self.counts[old_id as usize] - 1;
         self.counts[old_id as usize] = old_count;
         let new_count = self.counts[id as usize] + 1;
         self.counts[id as usize] = new_count;
         if old_count == 0 {
-            if let Some(index) = &mut self.lookup {
-                index.remove(old.0, |i| self.palette[i].0);
-            }
+            // Keep the index mapping until lookup or slot reuse needs it.
+            // The cache already names the new state, so it remains live.
             self.free.push(old_id);
-            if self.last == Some((old, old_id)) {
-                self.last = None;
-            }
         }
         if new_count == 4096 {
-            self.palette = vec![state];
-            self.last = Some((state, 0));
-            self.counts = vec![4096];
-            self.free.clear();
-            self.storage = None;
-            self.lookup = None;
+            self.collapse(state);
         }
-        Ok(old)
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn collapse(&mut self, state: BlockStateId) {
+        self.palette = vec![state];
+        self.last = LastState::new(state, 0);
+        self.counts = vec![4096];
+        self.free.clear();
+        self.storage = None;
+        self.lookup = None;
+    }
+
+    #[inline(never)]
+    fn indexed_id(&mut self, state: BlockStateId) -> Option<u32> {
+        id_in::<true>(
+            &self.palette,
+            &self.counts,
+            &mut self.last,
+            &mut self.lookup,
+            state,
+        )
     }
     /// Write `len` consecutive values at (`x`, `y_start..y_start+len`, `z`) with
     /// `state`, all inside this section. Resolves the palette id once, then writes
@@ -805,31 +930,24 @@ impl<'r> BlockSection<'r> {
         let mut added = 0u16;
         // The first write takes the general path: it may add the state to the
         // palette, allocate storage, or find the section already uniform.
-        let old = self.set(index(top), state)?;
+        let head = index(top);
+        let old = self.set(head, state)?;
         if old == air {
             added += 1;
         }
-        let Some(id) = id_in(
-            &self.palette,
-            &self.counts,
-            &mut self.last,
-            &mut self.lookup,
-            state,
-        ) else {
+        if len == 1 {
+            return Ok(added);
+        }
+        let Some(storage) = self.storage.as_ref() else {
+            // Every block already is what the first write wrote.
             return Ok(added);
         };
-        // Ids are unique among live palette slots, so a cell already holds
-        // `state` exactly when it holds `id`, and held `air` exactly when it
-        // held `air_id` (written as a sentinel: no slot is that large).
-        let air_id = id_in(
-            &self.palette,
-            &self.counts,
-            &mut self.last,
-            &mut self.lookup,
-            air,
-        )
-        .unwrap_or(u32::MAX);
-        let head = index(top);
+        // The first write usually cached the target. If it was a no-op and
+        // left another state cached, the cell still supplies the resolved id.
+        let id = self
+            .last
+            .id_for(state)
+            .unwrap_or_else(|| storage.read(head));
         // A run in one column moves 256 entries per Y. While a word holds a
         // whole number of those steps (every width generation produces: 1, 2, 4,
         // 8, 16 and 32 bits per entry) the bit shift stays put, so the run walks
@@ -837,17 +955,33 @@ impl<'r> BlockSection<'r> {
         // `set` per block: the palette edits and non-air counts are the same,
         // and the run's state is already in the palette by now.
         const STRIDE: usize = 1 << 8;
-        let fixed = match self.storage.as_ref() {
-            // No word array: every block already is what the first write wrote.
-            None => return Ok(added),
-            Some(storage) => storage.fixed_shift(STRIDE),
-        };
+        let fixed = storage.fixed_shift(STRIDE);
+        // Live ids are unique. A missing air state uses a sentinel outside
+        // every section palette; only an uncached large lookup is outlined.
+        let air_id = if let Some(id) = self.last.id_for(air) {
+            Some(id)
+        } else if self.palette.len() <= 16 {
+            id_in::<false>(
+                &self.palette,
+                &self.counts,
+                &mut self.last,
+                &mut self.lookup,
+                air,
+            )
+        } else {
+            self.indexed_id(air)
+        }
+        .unwrap_or(u32::MAX);
         if !fixed {
             // A cell that already held the run's state is not counted, so a run
             // of air over air adds nothing here; the top block above is counted
             // either way.
-            for y in (y_start..top).rev() {
-                if self.set(index(y), state)? == air && state != air {
+            let mut head = head;
+            let mut left = top - y_start;
+            while left > 0 {
+                left -= 1;
+                head -= STRIDE;
+                if self.set(head, state)? == air && state != air {
                     added += 1;
                 }
             }
@@ -857,7 +991,6 @@ impl<'r> BlockSection<'r> {
         let free = &mut self.free;
         let last = &mut self.last;
         let palette = &self.palette;
-        let lookup = &mut self.lookup;
         // `counts[id]` is read nowhere in the loop, so its shares are added up.
         let mut gained = 0u16;
         let mut run = self
@@ -881,23 +1014,13 @@ impl<'r> BlockSection<'r> {
                 added += 1;
             }
             if old_count == 0 {
-                if let Some(index) = lookup {
-                    index.remove(palette[old_id as usize].0, |i| palette[i].0);
-                }
                 free.push(old_id);
-                if *last == Some((palette[old_id as usize], old_id)) {
-                    *last = None;
-                }
+                last.clear_if(palette[old_id as usize], old_id);
             }
         }
         counts[id as usize] += gained;
         if self.counts[id as usize] == 4096 {
-            self.palette = vec![state];
-            self.last = Some((state, 0));
-            self.counts = vec![4096];
-            self.free.clear();
-            self.storage = None;
-            self.lookup = None;
+            self.collapse(state);
         }
         Ok(added)
     }
@@ -934,7 +1057,9 @@ impl<'r> BlockSection<'r> {
             }
             Some(packed)
         };
-        self.last = new_palette.first().map(|&state| (state, 0));
+        self.last = new_palette
+            .first()
+            .map_or(LastState::EMPTY, |&state| LastState::new(state, 0));
         self.palette = new_palette;
         self.counts = new_counts;
         self.free.clear();

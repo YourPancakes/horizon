@@ -128,9 +128,19 @@ fn read(words: &[u64], bits: u8, i: usize) -> u32 {
     let (word, shift) = locate(bits, i);
     ((words[word] >> shift) & mask(bits)) as u32
 }
+#[cfg(test)]
 fn write(words: &mut [u64], bits: u8, i: usize, value: u32) {
     let (word, shift) = locate(bits, i);
     words[word] = (words[word] & !(mask(bits) << shift)) | (u64::from(value) << shift);
+}
+#[inline]
+fn replace(words: &mut [u64], bits: u8, i: usize, value: u32) -> u32 {
+    let (word, shift) = locate(bits, i);
+    let mask = mask(bits);
+    let word = &mut words[word];
+    let old = ((*word >> shift) & mask) as u32;
+    *word = (*word & !(mask << shift)) | (u64::from(value) << shift);
+    old
 }
 /// `word + add`, bit by bit: which bits carried out of their position. The
 /// carry out of bit `i` is `a & b | (a | b) & !sum` for `sum = a + b`.
@@ -444,10 +454,7 @@ impl PaletteLookup {
         Box::new(index)
     }
     #[inline]
-    fn get(&mut self, list: &[u32], bits: u8, value: u32, admit: bool) -> Option<usize> {
-        if !admit && self.0.is_none() {
-            return list.iter().position(|&v| v == value);
-        }
+    fn get(&mut self, list: &[u32], bits: u8, value: u32) -> Option<usize> {
         self.0
             .get_or_insert_with(|| Self::build(list, bits))
             .get(value, |id| list[id])
@@ -463,6 +470,31 @@ impl PaletteLookup {
             std::mem::size_of::<PaletteIndex>() + index.heap_bytes()
         })
     }
+}
+
+/// A freshly cloned large palette needs only a scan for its first few edits.
+/// Compare four entries at once while retaining the first imported alias.
+#[inline(never)]
+fn cold_palette_id(list: &[u32], value: u32) -> Option<usize> {
+    let (groups, tail) = list.as_chunks::<4>();
+    for (group, entries) in groups.iter().enumerate() {
+        let matches = entries.map(|entry| entry == value);
+        if matches[0] | matches[1] | matches[2] | matches[3] {
+            let offset = if matches[0] {
+                0
+            } else if matches[1] {
+                1
+            } else if matches[2] {
+                2
+            } else {
+                3
+            };
+            return Some(group * 4 + offset);
+        }
+    }
+    tail.iter()
+        .position(|&entry| entry == value)
+        .map(|offset| groups.len() * 4 + offset)
 }
 
 #[derive(Clone, Debug)]
@@ -651,6 +683,11 @@ impl PalettedContainer {
     /// `getAndSet`: stores `value` and returns the previous one.
     pub fn set(&mut self, i: usize, value: u32) -> u32 {
         self.identity.edits = self.identity.edits.wrapping_add(1);
+        if let Palette::Single(old) = self.palette
+            && old == value
+        {
+            return old;
+        }
         if (self.saved_nbt.get().is_some() || self.packed_once.0.load(Ordering::Relaxed))
             && self.get(i) != value
         {
@@ -661,39 +698,44 @@ impl PalettedContainer {
         match &self.palette {
             Palette::Single(old) => *old,
             Palette::List(list) => {
-                let old = read(&self.words, self.bits, i) as usize;
-                write(&mut self.words, self.bits, i, id as u32);
+                let old = replace(&mut self.words, self.bits, i, id as u32) as usize;
                 list[old]
             }
-            Palette::Global => {
-                let old = read(&self.words, self.bits, i);
-                write(&mut self.words, self.bits, i, id as u32);
-                old
-            }
+            Palette::Global => replace(&mut self.words, self.bits, i, id as u32),
         }
     }
     /// `Palette.idFor`, growing the container when the palette is full.
+    #[inline]
     fn id_for(&mut self, value: u32) -> usize {
         match &mut self.palette {
             Palette::Single(v) if *v == value => 0,
-            Palette::Single(_) => self.resize(1, value),
+            Palette::Single(old) => {
+                let old = *old;
+                self.grow_single(old, value)
+            }
             Palette::List(list) => {
-                let id = if list.len() <= 16 {
-                    list.iter().position(|&v| v == value)
-                } else if list[0] == value {
-                    // Clearing to the first palette value needs no hash, and
-                    // does not earn an index when these are the only edits.
-                    Some(0)
+                if list.len() <= 16 {
+                    if let Some(id) = list.iter().position(|&v| v == value) {
+                        return id;
+                    }
                 } else {
-                    // A snapshot copied for one block edit should only pay for
-                    // that edit. Identity's counter starts over on clone, so no
-                    // extra admission counter or lookup allocation is needed.
-                    self.lookup
-                        .get(list, self.bits, value, self.identity.edits >= 16)
-                };
-                if let Some(id) = id {
-                    id
-                } else if list.len() < 1 << self.bits {
+                    let id = if self.identity.edits < 16 && self.lookup.0.is_none() {
+                        // Clones reset their edit identity and need no lookup
+                        // allocation for one edit. An existing index remains valid
+                        // when the edit counter wraps back to zero.
+                        cold_palette_id(list, value)
+                    } else if list[0] == value {
+                        // Clearing to the first palette value needs no hash, and
+                        // does not earn an index when these are the only edits.
+                        Some(0)
+                    } else {
+                        self.lookup.get(list, self.bits, value)
+                    };
+                    if let Some(id) = id {
+                        return id;
+                    }
+                }
+                if list.len() < 1 << self.bits {
                     list.push(value);
                     self.lookup.inserted(list);
                     list.len() - 1
@@ -704,8 +746,27 @@ impl PalettedContainer {
             Palette::Global => value as usize,
         }
     }
+    /// First growth has no old packed words to remap.
+    #[cold]
+    #[inline(never)]
+    fn grow_single(&mut self, old: u32, value: u32) -> usize {
+        let bits = match self.strategy.kind {
+            Kind::Blocks => 4,
+            Kind::Biomes => 1,
+        };
+        let mut palette = Vec::with_capacity(4);
+        palette.push(old);
+        palette.push(value);
+        self.palette = Palette::List(palette);
+        self.bits = bits;
+        self.words = vec![0; storage_len(bits, self.strategy.entries())];
+        self.lookup = PaletteLookup::default();
+        1
+    }
     /// `PalettedContainer.onResize`: rebuild with the configuration for
     /// `bits`, then add `last` and return its id.
+    #[cold]
+    #[inline(never)]
     fn resize(&mut self, bits: u8, last: u32) -> usize {
         let strategy = self.strategy;
         let config = strategy.config(bits);
@@ -723,7 +784,7 @@ impl PalettedContainer {
                 Palette::List(list) => match if list.len() <= 16 {
                     list.iter().position(|&v| v == value)
                 } else {
-                    lookup.get(list, storage_bits, value, true)
+                    lookup.get(list, storage_bits, value)
                 } {
                     Some(id) => id as u32,
                     None => {
