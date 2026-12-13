@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "started_utc": "2026-12-13T12:00:39.564408+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tools/palette_mutation_compare.py",
+    "--baseline",
+    "/workspace/scratch/385da34ebe58/horizon-baseline-perf",
+    "--candidate",
+    "/workspace/scratch/385da34ebe58/horizon",
+    "--suite",
+    "all",
+    "--target-ms",
+    "20",
+    "--repeats",
+    "7",
+    "--cycles",
+    "2",
+    "--cpu",
+    "0",
+    "--output",
+    "/workspace/scratch/385da34ebe58/horizon/docs/performance/palette-mutations/fresh-inline"
+  ],
+  "cwd": "/workspace/scratch/385da34ebe58/horizon",
+  "checkpoint": "29eb2dfac7d2d6dd7044980ec1b4f280f3e0d352",
+  "expected_fingerprints": {
+    "crates/horizon-world/src/chunk.rs": "66ac319ea8392041f975daec989f1c16c769c4365a88bbd07b565edaadc3597c",
+    "target/fast/examples/paletted_mutation_bench": "1d0d528401f569a869215d7a44ff8a8719790ea0ce7a13875d4b709988bb59f0",
+    "target/fast/examples/block_section_mutation_bench": "ba90f46b8adc0cd1d8707e677e847b14639ccf2bbcd4ecf4e40506084b8b295b"
+  },
+  "verified_before_start": {
+    "crates/horizon-world/src/chunk.rs": "66ac319ea8392041f975daec989f1c16c769c4365a88bbd07b565edaadc3597c",
+    "target/fast/examples/paletted_mutation_bench": "1d0d528401f569a869215d7a44ff8a8719790ea0ce7a13875d4b709988bb59f0",
+    "target/fast/examples/block_section_mutation_bench": "ba90f46b8adc0cd1d8707e677e847b14639ccf2bbcd4ecf4e40506084b8b295b"
+  },
+  "stdout_path": "/workspace/scratch/385da34ebe58/palette-fresh-inline-driver.stdout.log",
+  "stderr_path": "/workspace/scratch/385da34ebe58/palette-fresh-inline-driver.stderr.log",
+  "finished_utc": "2026-12-13T12:06:12.481342+00:00",
+  "exit_code": 0,
+  "duration_seconds": 332.9167617809999,
+  "stdout_sha256": "4e97e869f05afd050ef91044824444725f0e9b42213f328172fb33497f5c4806",
+  "stdout_bytes": 6465,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 0
+}

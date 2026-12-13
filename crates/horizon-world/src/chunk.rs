@@ -549,7 +549,7 @@ fn id_in<const INDEXED: bool>(
         palette
             .iter()
             .zip(counts)
-            .position(|(&v, &count)| count != 0 && v == state)? as u32
+            .position(|(&v, &count)| v == state && count != 0)? as u32
     };
     *last = LastState::new(state, id);
     Some(id)

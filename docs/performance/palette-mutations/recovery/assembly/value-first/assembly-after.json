@@ -1,0 +1,39 @@
+{
+  "binary": "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/block_section_mutation_bench",
+  "binary_sha256": "cf59022e69be9609ebb8798a2d9e5c3a65921376c83d0683bb8d540b9f23a4e1",
+  "source_sha256": "6d047f55285d4ad2276e716f59f212bfc5c52f0d007f579b8311149a5f35db82",
+  "protected_source_files": 9010,
+  "changed_source_files": [
+    "crates/horizon-world/src/chunk.rs"
+  ],
+  "remaining_write_resolved_symbols": [],
+  "methods": {
+    "set_indexed": {
+      "address": "00000000000b6a80",
+      "size_bytes": 1693,
+      "write_resolved_calls": 0,
+      "assembly_file": "/workspace/scratch/385da34ebe58/world-value-first-scan/after-set_indexed.asm",
+      "zero_count_compare_excerpts": [
+        "   b6b98:\tmov    QWORD PTR [rsp+0x18],r13\n   b6b9d:\tmov    r13,r15\n   b6ba0:\tmovzx  r15d,cx\n   b6ba4:\tmov    rsi,QWORD PTR [rsp+0x8]\n   b6ba9:\tcmp    rsi,r15\n   b6bac:\tjbe    b70c8 <<horizon_world::chunk::BlockSection>::set_indexed+0x648>\n   b6bb2:\tmov    rcx,QWORD PTR [rsp]\n   b6bb6:\tcmp    WORD PTR [rcx+r15*2],0x0\n   b6bbc:\tje     b6be0 <<horizon_world::chunk::BlockSection>::set_indexed+0x160>\n   b6bbe:\tshl    r13,0x20\n   b6bc2:\tor     r13,rax\n   b6bc5:\tmov    QWORD PTR [r14+0x88],r13\n   b6bcc:\tmov    r12,QWORD PTR [rsp+0x10]\n   b6bd1:\tmov    rbp,QWORD PTR [rsp+0x20]\n   b6bd6:\tmov    r13,QWORD PTR [rsp+0x18]"
+      ]
+    },
+    "set": {
+      "address": "00000000000b7af0",
+      "size_bytes": 1486,
+      "write_resolved_calls": 0,
+      "assembly_file": "/workspace/scratch/385da34ebe58/world-value-first-scan/after-set.asm",
+      "zero_count_compare_excerpts": [
+        "   b7d54:\tjmp    b7d68 <<horizon_world::chunk::BlockSection>::set+0x278>\n   b7d56:\tcs nop WORD PTR [rax+rax*1+0x0]\n   b7d60:\tinc    r12\n   b7d63:\tcmp    r13,r12\n   b7d66:\tje     b7dae <<horizon_world::chunk::BlockSection>::set+0x2be>\n   b7d68:\tcmp    DWORD PTR [r11+r12*4],ebp\n   b7d6c:\tjne    b7d60 <<horizon_world::chunk::BlockSection>::set+0x270>\n   b7d6e:\tcmp    WORD PTR [r9+r12*2],0x0\n   b7d74:\tje     b7d60 <<horizon_world::chunk::BlockSection>::set+0x270>\n   b7d76:\tmov    rcx,rbp\n   b7d79:\tshl    rcx,0x20\n   b7d7d:\tadd    rcx,r12\n   b7d80:\tinc    rcx\n   b7d83:\tmov    QWORD PTR [rsi+0x88],rcx\n   b7d8a:\tjmp    b7e45 <<horizon_world::chunk::BlockSection>::set+0x355>"
+      ]
+    },
+    "fill_run": {
+      "address": "00000000000b8700",
+      "size_bytes": 1465,
+      "write_resolved_calls": 0,
+      "assembly_file": "/workspace/scratch/385da34ebe58/world-value-first-scan/after-fill_run.asm",
+      "zero_count_compare_excerpts": [
+        "   b890a:\tjmp    b8914 <<horizon_world::chunk::BlockSection>::fill_run+0x214>\n   b890c:\tinc    rdx\n   b890f:\tcmp    rax,rdx\n   b8912:\tje     b897f <<horizon_world::chunk::BlockSection>::fill_run+0x27f>\n   b8914:\tmov    r15d,DWORD PTR [rsp+0xe8]\n   b891c:\tcmp    DWORD PTR [r9+rdx*4],r15d\n   b8920:\tjne    b890c <<horizon_world::chunk::BlockSection>::fill_run+0x20c>\n   b8922:\tcmp    WORD PTR [r10+rdx*2],0x0\n   b8928:\tje     b890c <<horizon_world::chunk::BlockSection>::fill_run+0x20c>\n   b892a:\tmov    eax,DWORD PTR [rsp+0xe8]\n   b8931:\tshl    rax,0x20\n   b8935:\tadd    rax,rdx\n   b8938:\tinc    rax\n   b893b:\tmov    QWORD PTR [r11+0x88],rax\n   b8942:\tmov    r9d,edx"
+      ]
+    }
+  }
+}

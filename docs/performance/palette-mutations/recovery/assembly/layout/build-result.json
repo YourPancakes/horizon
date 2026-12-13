@@ -1,0 +1,58 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--profile",
+    "fast",
+    "-j2",
+    "-p",
+    "horizon-core",
+    "--example",
+    "paletted_mutation_bench",
+    "-p",
+    "horizon-world",
+    "--example",
+    "block_section_mutation_bench"
+  ],
+  "cwd": "/workspace/scratch/385da34ebe58/horizon",
+  "CARGO_BUILD_JOBS": "2",
+  "environment_script": "/workspace/scratch/385da34ebe58/horizon-build-env.sh",
+  "environment_script_sha256": "baf62f1a81d2d3eaba9f9b4c207e39c231f5faeb650362274f2a0ec514c5c228",
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)\n",
+  "source_sha256": {
+    "crates/horizon-core/src/paletted.rs": "6f57faa54a563fb216507fc6616f8d38e4ce4a33b214862786ef91ace2f44d3c",
+    "crates/horizon-core/src/paletted/index.rs": "6bdd92429ec8a3bf194bbdeeb41c2ea2e1a3cd23cd3dfb5e54aaa49a62d34a6a",
+    "crates/horizon-core/src/paletted/mutation_tests.rs": "03a81ea7ea1dff02b276ad0c9a7a052ad36051c3745b49e3a07a3c0dbfc397ec",
+    "crates/horizon-core/src/storage.rs": "6ee4b0aee6650fa924db9800991a5f8253325922b671a82aefebdda391a2786e",
+    "crates/horizon-world/src/chunk.rs": "6d047f55285d4ad2276e716f59f212bfc5c52f0d007f579b8311149a5f35db82",
+    "crates/horizon-world/src/chunk/tests.rs": "91ed4bff2ba0d7fcf1afa20b8d4b6b793a3c7c7205bd309aca22f05e7b8f117f",
+    "crates/horizon-core/examples/paletted_mutation_bench.rs": "1e9f2bd4549c6f966f73352459c5c64d4e2e9f357197b34f5f8bf650000726d2",
+    "crates/horizon-world/examples/block_section_mutation_bench.rs": "d26a74e2c89f5a38700441f551d91a6b533d99609fe81fdf87c25f7d5fa403ed",
+    "tools/palette_mutation_compare.py": "1f0480d51802f3c02c30be17708c33cfee44bf029052e3e2be3b82a7f4a340d5"
+  },
+  "started_utc": "2026-12-13T12:22:10.193935+00:00",
+  "free_bytes_before": 17421127680,
+  "finished_utc": "2026-12-13T12:22:23.049969+00:00",
+  "duration_seconds": 12.85567074499977,
+  "exit_code": 0,
+  "free_bytes_after": 17423495168,
+  "source_sha256_after": {
+    "crates/horizon-core/src/paletted.rs": "6f57faa54a563fb216507fc6616f8d38e4ce4a33b214862786ef91ace2f44d3c",
+    "crates/horizon-core/src/paletted/index.rs": "6bdd92429ec8a3bf194bbdeeb41c2ea2e1a3cd23cd3dfb5e54aaa49a62d34a6a",
+    "crates/horizon-core/src/paletted/mutation_tests.rs": "03a81ea7ea1dff02b276ad0c9a7a052ad36051c3745b49e3a07a3c0dbfc397ec",
+    "crates/horizon-core/src/storage.rs": "6ee4b0aee6650fa924db9800991a5f8253325922b671a82aefebdda391a2786e",
+    "crates/horizon-world/src/chunk.rs": "6d047f55285d4ad2276e716f59f212bfc5c52f0d007f579b8311149a5f35db82",
+    "crates/horizon-world/src/chunk/tests.rs": "91ed4bff2ba0d7fcf1afa20b8d4b6b793a3c7c7205bd309aca22f05e7b8f117f",
+    "crates/horizon-core/examples/paletted_mutation_bench.rs": "1e9f2bd4549c6f966f73352459c5c64d4e2e9f357197b34f5f8bf650000726d2",
+    "crates/horizon-world/examples/block_section_mutation_bench.rs": "d26a74e2c89f5a38700441f551d91a6b533d99609fe81fdf87c25f7d5fa403ed",
+    "tools/palette_mutation_compare.py": "1f0480d51802f3c02c30be17708c33cfee44bf029052e3e2be3b82a7f4a340d5"
+  },
+  "sources_unchanged": true,
+  "log_sha256": "93c07ec1a2ade2fa0f96dbc46f7eead2d505bf2d57d6c8264223a2fb3f45bd0a",
+  "binary_sha256": {
+    "paletted_mutation_bench": "75a7b977520888c4acbb3fb9e8c7335a3ef7546755f907ec52482f4e0cec4dd3",
+    "block_section_mutation_bench": "f8a8bed7eb9f5281c8a9bd0f405f58c284980d3109580581d6a339e2ffa79af2"
+  }
+}

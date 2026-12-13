@@ -1,0 +1,20 @@
+{
+  "purpose": "One explicitly authorized layout smoke; timing is uncalibrated and is not a performance comparison.",
+  "command": [
+    "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/paletted_mutation_bench",
+    "--json",
+    "--case",
+    "random_writes/dense/1",
+    "--repeats",
+    "1",
+    "--rounds",
+    "1"
+  ],
+  "started_utc": "2026-12-13T12:22:43.349756+00:00",
+  "binary_sha256": "75a7b977520888c4acbb3fb9e8c7335a3ef7546755f907ec52482f4e0cec4dd3",
+  "exit_code": 0,
+  "duration_seconds": 0.0023200440000437084,
+  "finished_utc": "2026-12-13T12:22:43.354626+00:00",
+  "stdout_sha256": "50a29a40a5aaa399a97a32f4dcaec2ffc7d5fd4ba3cc1f05dbcc08c7377585ce",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

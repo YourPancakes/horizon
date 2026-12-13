@@ -1,0 +1,49 @@
+[
+  {
+    "command": [
+      "rustc",
+      "--version",
+      "--verbose"
+    ],
+    "output": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  {
+    "command": [
+      "cargo",
+      "--version"
+    ],
+    "output": "cargo 1.100.1 (3acc79c0c 2026-11-05)\n"
+  },
+  {
+    "command": [
+      "rustfmt",
+      "--version"
+    ],
+    "output": "rustfmt 1.11.0-stable (20ddd01716 2026-11-25)\n"
+  },
+  {
+    "command": [
+      "cargo",
+      "clippy",
+      "--version"
+    ],
+    "output": "clippy 0.1.100 (20ddd01716 2026-11-25)\n"
+  },
+  {
+    "command": [
+      "rustup",
+      "show",
+      "active-toolchain"
+    ],
+    "output": "1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)\n"
+  },
+  {
+    "command": [
+      "rustup",
+      "component",
+      "list",
+      "--installed"
+    ],
+    "output": "cargo-x86_64-unknown-linux-gnu\nclippy-x86_64-unknown-linux-gnu\nrust-std-x86_64-unknown-linux-gnu\nrustc-x86_64-unknown-linux-gnu\nrustfmt-x86_64-unknown-linux-gnu\n"
+  }
+]

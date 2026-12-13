@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-12-13T12:17:49.379128+00:00",
+  "repo": "/workspace/scratch/385da34ebe58/horizon",
+  "head_at_edit": "29eb2dfac7d2d6dd7044980ec1b4f280f3e0d352",
+  "source_before_sha256": "66ac319ea8392041f975daec989f1c16c769c4365a88bbd07b565edaadc3597c",
+  "source_after_sha256": "6d047f55285d4ad2276e716f59f212bfc5c52f0d007f579b8311149a5f35db82",
+  "before_binary_sha256": "ba90f46b8adc0cd1d8707e677e847b14639ccf2bbcd4ecf4e40506084b8b295b",
+  "before_methods": {
+    "set_indexed": {
+      "address": "00000000000a7630",
+      "size_bytes": 1693
+    },
+    "set": {
+      "address": "00000000000a86a0",
+      "size_bytes": 1486
+    },
+    "fill_run": {
+      "address": "00000000000a92b0",
+      "size_bytes": 1465
+    }
+  },
+  "protected_source_files": 9010,
+  "only_intended_change": "id_in::<false> predicate: count != 0 && v == state -> v == state && count != 0"
+}

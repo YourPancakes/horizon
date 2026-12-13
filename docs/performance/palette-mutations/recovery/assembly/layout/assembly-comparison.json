@@ -1,0 +1,1116 @@
+{
+  "baseline_for_static_comparison": "The immediately preceding frozen candidate, not the original e25 performance baseline.",
+  "before_binary_sha256": "1d0d528401f569a869215d7a44ff8a8719790ea0ce7a13875d4b709988bb59f0",
+  "candidate_binary_sha256": "75a7b977520888c4acbb3fb9e8c7335a3ef7546755f907ec52482f4e0cec4dd3",
+  "get_normalized_equal": true,
+  "loop_normalized_equal": true,
+  "get_instructions_before": 128,
+  "get_instructions_after": 128,
+  "get_bytes_before": 469,
+  "get_bytes_after": 468,
+  "normalization": "RIP relocation displacements, branch targets mapped to instruction indices, and explicit container-field names; loop index/accumulator registers labelled by role. The loop also exchanges the SELF/END register assignments (before rbx/r15, after r15/rbx); these roles are explicitly normalized.",
+  "old_get_normalized": [
+    "push %rax",
+    "mov PALETTE_TAG(%self),%rax",
+    "movabs $0x8000000000000000,%rcx",
+    "xor %rax,%rcx",
+    "test %rax,%rax",
+    "mov $0x1,%eax",
+    "cmovs %rcx,%rax",
+    "test %rax,%rax",
+    "je instruction[32]",
+    "cmp $0x1,%rax",
+    "jne instruction[35]",
+    "movzbl BITS(%self),%eax",
+    "lea -0x1(%rax),%ecx",
+    "mov %eax,%edx",
+    "xor %cl,%dl",
+    "cmp %cl,%dl",
+    "jbe instruction[56]",
+    "lea 0x100(%rax),%ecx",
+    "tzcnt %ecx,%r8d",
+    "mov $0x6,%cl",
+    "sub %r8b,%cl",
+    "mov %rsi,%r9",
+    "shr %cl,%r9",
+    "mov $0x40,%edx",
+    "mov %r8d,%ecx",
+    "shr %cl,%rdx",
+    "mov $0xffffffff,%ecx",
+    "add %edx,%ecx",
+    "and %ecx,%esi",
+    "mov %r8d,%ecx",
+    "shl %cl,%esi",
+    "jmp instruction[66]",
+    "mov PALETTE_DATA_OR_SINGLE(%self),%eax",
+    "pop %rcx",
+    "ret ",
+    "movzbl BITS(%self),%r8d",
+    "lea -0x1(%r8),%eax",
+    "mov %r8d,%ecx",
+    "xor %al,%cl",
+    "cmp %al,%cl",
+    "jbe instruction[85]",
+    "lea 0x100(%r8),%eax",
+    "tzcnt %eax,%eax",
+    "mov $0x6,%cl",
+    "sub %al,%cl",
+    "mov %rsi,%r9",
+    "shr %cl,%r9",
+    "mov $0x40,%edx",
+    "mov %eax,%ecx",
+    "shr %cl,%rdx",
+    "mov $0xffffffff,%ecx",
+    "add %edx,%ecx",
+    "and %ecx,%esi",
+    "mov %eax,%ecx",
+    "shl %cl,%esi",
+    "jmp instruction[95]",
+    "cmp $0x21,%al",
+    "jae instruction[120]",
+    "lea RELOC(%rip),%rcx",
+    "mov (%rcx,%rax,8),%r9d",
+    "imul %esi,%r9d",
+    "shr $0x14,%r9d",
+    "imul %eax,%esi",
+    "mov %r9d,%edx",
+    "imul 0x4(%rcx,%rax,8),%edx",
+    "sub %edx,%esi",
+    "mov WORDS_LEN(%self),%rcx",
+    "cmp %rcx,%r9",
+    "jae instruction[109]",
+    "mov WORDS_DATA(%self),%rcx",
+    "mov (%rcx,%r9,8),%rdx",
+    "mov %esi,%ecx",
+    "shr %cl,%rdx",
+    "mov $0xffffffffffffffff,%r8",
+    "mov %eax,%ecx",
+    "shl %cl,%r8",
+    "mov PALETTE_LEN(%self),%rsi",
+    "not %r8",
+    "and %rdx,%r8",
+    "cmp %rsi,%r8",
+    "jae instruction[117]",
+    "mov PALETTE_DATA_OR_SINGLE(%self),%rax",
+    "mov (%rax,%r8,4),%eax",
+    "pop %rcx",
+    "ret ",
+    "cmp $0x21,%r8b",
+    "jae instruction[124]",
+    "lea RELOC(%rip),%rax",
+    "mov (%rax,%r8,8),%r9d",
+    "imul %esi,%r9d",
+    "shr $0x14,%r9d",
+    "imul %r8d,%esi",
+    "mov %r9d,%ecx",
+    "imul 0x4(%rax,%r8,8),%ecx",
+    "sub %ecx,%esi",
+    "mov WORDS_LEN(%self),%rax",
+    "cmp %rax,%r9",
+    "jae instruction[113]",
+    "mov WORDS_DATA(%self),%rax",
+    "mov (%rax,%r9,8),%rax",
+    "mov %esi,%ecx",
+    "shr %cl,%rax",
+    "mov $0xffffffffffffffff,%rdx",
+    "mov %r8d,%ecx",
+    "shl %cl,%rdx",
+    "not %edx",
+    "and %edx,%eax",
+    "pop %rcx",
+    "ret ",
+    "lea RELOC(%rip),%rdx",
+    "mov %r9,%rdi",
+    "mov %rcx,%rsi",
+    "call *RELOC(%rip)",
+    "lea RELOC(%rip),%rdx",
+    "mov %r9,%rdi",
+    "mov %rax,%rsi",
+    "call *RELOC(%rip)",
+    "lea RELOC(%rip),%rdx",
+    "mov %r8,%rdi",
+    "call *RELOC(%rip)",
+    "lea RELOC(%rip),%rdx",
+    "mov $0x21,%esi",
+    "mov %rax,%rdi",
+    "call *RELOC(%rip)",
+    "lea RELOC(%rip),%rdx",
+    "mov $0x21,%esi",
+    "mov %r8,%rdi",
+    "call *RELOC(%rip)"
+  ],
+  "candidate_get_normalized": [
+    "push %rax",
+    "mov PALETTE_TAG(%self),%rax",
+    "movabs $0x8000000000000000,%rcx",
+    "xor %rax,%rcx",
+    "test %rax,%rax",
+    "mov $0x1,%eax",
+    "cmovs %rcx,%rax",
+    "test %rax,%rax",
+    "je instruction[32]",
+    "cmp $0x1,%rax",
+    "jne instruction[35]",
+    "movzbl BITS(%self),%eax",
+    "lea -0x1(%rax),%ecx",
+    "mov %eax,%edx",
+    "xor %cl,%dl",
+    "cmp %cl,%dl",
+    "jbe instruction[56]",
+    "lea 0x100(%rax),%ecx",
+    "tzcnt %ecx,%r8d",
+    "mov $0x6,%cl",
+    "sub %r8b,%cl",
+    "mov %rsi,%r9",
+    "shr %cl,%r9",
+    "mov $0x40,%edx",
+    "mov %r8d,%ecx",
+    "shr %cl,%rdx",
+    "mov $0xffffffff,%ecx",
+    "add %edx,%ecx",
+    "and %ecx,%esi",
+    "mov %r8d,%ecx",
+    "shl %cl,%esi",
+    "jmp instruction[66]",
+    "mov PALETTE_DATA_OR_SINGLE(%self),%eax",
+    "pop %rcx",
+    "ret ",
+    "movzbl BITS(%self),%r8d",
+    "lea -0x1(%r8),%eax",
+    "mov %r8d,%ecx",
+    "xor %al,%cl",
+    "cmp %al,%cl",
+    "jbe instruction[85]",
+    "lea 0x100(%r8),%eax",
+    "tzcnt %eax,%eax",
+    "mov $0x6,%cl",
+    "sub %al,%cl",
+    "mov %rsi,%r9",
+    "shr %cl,%r9",
+    "mov $0x40,%edx",
+    "mov %eax,%ecx",
+    "shr %cl,%rdx",
+    "mov $0xffffffff,%ecx",
+    "add %edx,%ecx",
+    "and %ecx,%esi",
+    "mov %eax,%ecx",
+    "shl %cl,%esi",
+    "jmp instruction[95]",
+    "cmp $0x21,%al",
+    "jae instruction[120]",
+    "lea RELOC(%rip),%rcx",
+    "mov (%rcx,%rax,8),%r9d",
+    "imul %esi,%r9d",
+    "shr $0x14,%r9d",
+    "imul %eax,%esi",
+    "mov %r9d,%edx",
+    "imul 0x4(%rcx,%rax,8),%edx",
+    "sub %edx,%esi",
+    "mov WORDS_LEN(%self),%rcx",
+    "cmp %rcx,%r9",
+    "jae instruction[109]",
+    "mov WORDS_DATA(%self),%rcx",
+    "mov (%rcx,%r9,8),%rdx",
+    "mov %esi,%ecx",
+    "shr %cl,%rdx",
+    "mov $0xffffffffffffffff,%r8",
+    "mov %eax,%ecx",
+    "shl %cl,%r8",
+    "mov PALETTE_LEN(%self),%rsi",
+    "not %r8",
+    "and %rdx,%r8",
+    "cmp %rsi,%r8",
+    "jae instruction[117]",
+    "mov PALETTE_DATA_OR_SINGLE(%self),%rax",
+    "mov (%rax,%r8,4),%eax",
+    "pop %rcx",
+    "ret ",
+    "cmp $0x21,%r8b",
+    "jae instruction[124]",
+    "lea RELOC(%rip),%rax",
+    "mov (%rax,%r8,8),%r9d",
+    "imul %esi,%r9d",
+    "shr $0x14,%r9d",
+    "imul %r8d,%esi",
+    "mov %r9d,%ecx",
+    "imul 0x4(%rax,%r8,8),%ecx",
+    "sub %ecx,%esi",
+    "mov WORDS_LEN(%self),%rax",
+    "cmp %rax,%r9",
+    "jae instruction[113]",
+    "mov WORDS_DATA(%self),%rax",
+    "mov (%rax,%r9,8),%rax",
+    "mov %esi,%ecx",
+    "shr %cl,%rax",
+    "mov $0xffffffffffffffff,%rdx",
+    "mov %r8d,%ecx",
+    "shl %cl,%rdx",
+    "not %edx",
+    "and %edx,%eax",
+    "pop %rcx",
+    "ret ",
+    "lea RELOC(%rip),%rdx",
+    "mov %r9,%rdi",
+    "mov %rcx,%rsi",
+    "call *RELOC(%rip)",
+    "lea RELOC(%rip),%rdx",
+    "mov %r9,%rdi",
+    "mov %rax,%rsi",
+    "call *RELOC(%rip)",
+    "lea RELOC(%rip),%rdx",
+    "mov %r8,%rdi",
+    "call *RELOC(%rip)",
+    "lea RELOC(%rip),%rdx",
+    "mov $0x21,%esi",
+    "mov %rax,%rdi",
+    "call *RELOC(%rip)",
+    "lea RELOC(%rip),%rdx",
+    "mov $0x21,%esi",
+    "mov %r8,%rdi",
+    "call *RELOC(%rip)"
+  ],
+  "old_loop_normalized": [
+    "mov 0x0(%rbp,%INDEX,1),%rsi",
+    "mov %rbx,%rdi",
+    "call GET",
+    "mov %eax,%eax",
+    "add %rax,%SUM",
+    "add $0x10,%INDEX",
+    "cmp %INDEX,%r15",
+    "jne instruction[0]"
+  ],
+  "candidate_loop_normalized": [
+    "mov 0x0(%rbp,%INDEX,1),%rsi",
+    "mov %r15,%rdi",
+    "call GET",
+    "mov %eax,%eax",
+    "add %rax,%SUM",
+    "add $0x10,%INDEX",
+    "cmp %INDEX,%rbx",
+    "jne instruction[0]"
+  ],
+  "candidate_get": {
+    "command": [
+      "objdump",
+      "-d",
+      "-C",
+      "--no-show-raw-insn",
+      "--start-address=0x33bb0",
+      "--stop-address=0x33d84",
+      "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/paletted_mutation_bench"
+    ],
+    "assembly": "\n/workspace/scratch/385da34ebe58/horizon/target/fast/examples/paletted_mutation_bench:     file format elf64-x86-64\n\n\nDisassembly of section .text:\n\n0000000000033bb0 <<horizon_core::paletted::PalettedContainer>::get>:\n   33bb0:\tpush   %rax\n   33bb1:\tmov    (%rdi),%rax\n   33bb4:\tmovabs $0x8000000000000000,%rcx\n   33bbe:\txor    %rax,%rcx\n   33bc1:\ttest   %rax,%rax\n   33bc4:\tmov    $0x1,%eax\n   33bc9:\tcmovs  %rcx,%rax\n   33bcd:\ttest   %rax,%rax\n   33bd0:\tje     33c18 <<horizon_core::paletted::PalettedContainer>::get+0x68>\n   33bd2:\tcmp    $0x1,%rax\n   33bd6:\tjne    33c1d <<horizon_core::paletted::PalettedContainer>::get+0x6d>\n   33bd8:\tmovzbl 0x32(%rdi),%eax\n   33bdc:\tlea    -0x1(%rax),%ecx\n   33bdf:\tmov    %eax,%edx\n   33be1:\txor    %cl,%dl\n   33be3:\tcmp    %cl,%dl\n   33be5:\tjbe    33c64 <<horizon_core::paletted::PalettedContainer>::get+0xb4>\n   33be7:\tlea    0x100(%rax),%ecx\n   33bed:\ttzcnt  %ecx,%r8d\n   33bf2:\tmov    $0x6,%cl\n   33bf4:\tsub    %r8b,%cl\n   33bf7:\tmov    %rsi,%r9\n   33bfa:\tshr    %cl,%r9\n   33bfd:\tmov    $0x40,%edx\n   33c02:\tmov    %r8d,%ecx\n   33c05:\tshr    %cl,%rdx\n   33c08:\tmov    $0xffffffff,%ecx\n   33c0d:\tadd    %edx,%ecx\n   33c0f:\tand    %ecx,%esi\n   33c11:\tmov    %r8d,%ecx\n   33c14:\tshl    %cl,%esi\n   33c16:\tjmp    33c8c <<horizon_core::paletted::PalettedContainer>::get+0xdc>\n   33c18:\tmov    0x8(%rdi),%eax\n   33c1b:\tpop    %rcx\n   33c1c:\tret\n   33c1d:\tmovzbl 0x32(%rdi),%r8d\n   33c22:\tlea    -0x1(%r8),%eax\n   33c26:\tmov    %r8d,%ecx\n   33c29:\txor    %al,%cl\n   33c2b:\tcmp    %al,%cl\n   33c2d:\tjbe    33ccf <<horizon_core::paletted::PalettedContainer>::get+0x11f>\n   33c33:\tlea    0x100(%r8),%eax\n   33c3a:\ttzcnt  %eax,%eax\n   33c3e:\tmov    $0x6,%cl\n   33c40:\tsub    %al,%cl\n   33c42:\tmov    %rsi,%r9\n   33c45:\tshr    %cl,%r9\n   33c48:\tmov    $0x40,%edx\n   33c4d:\tmov    %eax,%ecx\n   33c4f:\tshr    %cl,%rdx\n   33c52:\tmov    $0xffffffff,%ecx\n   33c57:\tadd    %edx,%ecx\n   33c59:\tand    %ecx,%esi\n   33c5b:\tmov    %eax,%ecx\n   33c5d:\tshl    %cl,%esi\n   33c5f:\tjmp    33cfb <<horizon_core::paletted::PalettedContainer>::get+0x14b>\n   33c64:\tcmp    $0x21,%al\n   33c66:\tjae    33d5a <<horizon_core::paletted::PalettedContainer>::get+0x1aa>\n   33c6c:\tlea    -0x20f57(%rip),%rcx        # 12d1c <anon.24a5a6c0ba4891b70d8c6a6ff345635a.1.llvm.14883691188796083047+0x43c>\n   33c73:\tmov    (%rcx,%rax,8),%r9d\n   33c77:\timul   %esi,%r9d\n   33c7b:\tshr    $0x14,%r9d\n   33c7f:\timul   %eax,%esi\n   33c82:\tmov    %r9d,%edx\n   33c85:\timul   0x4(%rcx,%rax,8),%edx\n   33c8a:\tsub    %edx,%esi\n   33c8c:\tmov    0x28(%rdi),%rcx\n   33c90:\tcmp    %rcx,%r9\n   33c93:\tjae    33d24 <<horizon_core::paletted::PalettedContainer>::get+0x174>\n   33c99:\tmov    0x20(%rdi),%rcx\n   33c9d:\tmov    (%rcx,%r9,8),%rdx\n   33ca1:\tmov    %esi,%ecx\n   33ca3:\tshr    %cl,%rdx\n   33ca6:\tmov    $0xffffffffffffffff,%r8\n   33cad:\tmov    %eax,%ecx\n   33caf:\tshl    %cl,%r8\n   33cb2:\tmov    0x10(%rdi),%rsi\n   33cb6:\tnot    %r8\n   33cb9:\tand    %rdx,%r8\n   33cbc:\tcmp    %rsi,%r8\n   33cbf:\tjae    33d4a <<horizon_core::paletted::PalettedContainer>::get+0x19a>\n   33cc5:\tmov    0x8(%rdi),%rax\n   33cc9:\tmov    (%rax,%r8,4),%eax\n   33ccd:\tpop    %rcx\n   33cce:\tret\n   33ccf:\tcmp    $0x21,%r8b\n   33cd3:\tjae    33d6f <<horizon_core::paletted::PalettedContainer>::get+0x1bf>\n   33cd9:\tlea    -0x20fc4(%rip),%rax        # 12d1c <anon.24a5a6c0ba4891b70d8c6a6ff345635a.1.llvm.14883691188796083047+0x43c>\n   33ce0:\tmov    (%rax,%r8,8),%r9d\n   33ce4:\timul   %esi,%r9d\n   33ce8:\tshr    $0x14,%r9d\n   33cec:\timul   %r8d,%esi\n   33cf0:\tmov    %r9d,%ecx\n   33cf3:\timul   0x4(%rax,%r8,8),%ecx\n   33cf9:\tsub    %ecx,%esi\n   33cfb:\tmov    0x28(%rdi),%rax\n   33cff:\tcmp    %rax,%r9\n   33d02:\tjae    33d37 <<horizon_core::paletted::PalettedContainer>::get+0x187>\n   33d04:\tmov    0x20(%rdi),%rax\n   33d08:\tmov    (%rax,%r9,8),%rax\n   33d0c:\tmov    %esi,%ecx\n   33d0e:\tshr    %cl,%rax\n   33d11:\tmov    $0xffffffffffffffff,%rdx\n   33d18:\tmov    %r8d,%ecx\n   33d1b:\tshl    %cl,%rdx\n   33d1e:\tnot    %edx\n   33d20:\tand    %edx,%eax\n   33d22:\tpop    %rcx\n   33d23:\tret\n   33d24:\tlea    0x5165d(%rip),%rdx        # 85388 <anon.24a5a6c0ba4891b70d8c6a6ff345635a.2.llvm.14883691188796083047+0x288>\n   33d2b:\tmov    %r9,%rdi\n   33d2e:\tmov    %rcx,%rsi\n   33d31:\tcall   *0x544a1(%rip)        # 881d8 <_DYNAMIC+0x338>\n   33d37:\tlea    0x5164a(%rip),%rdx        # 85388 <anon.24a5a6c0ba4891b70d8c6a6ff345635a.2.llvm.14883691188796083047+0x288>\n   33d3e:\tmov    %r9,%rdi\n   33d41:\tmov    %rax,%rsi\n   33d44:\tcall   *0x5448e(%rip)        # 881d8 <_DYNAMIC+0x338>\n   33d4a:\tlea    0x5161f(%rip),%rdx        # 85370 <anon.24a5a6c0ba4891b70d8c6a6ff345635a.2.llvm.14883691188796083047+0x270>\n   33d51:\tmov    %r8,%rdi\n   33d54:\tcall   *0x5447e(%rip)        # 881d8 <_DYNAMIC+0x338>\n   33d5a:\tlea    0x5163f(%rip),%rdx        # 853a0 <anon.24a5a6c0ba4891b70d8c6a6ff345635a.2.llvm.14883691188796083047+0x2a0>\n   33d61:\tmov    $0x21,%esi\n   33d66:\tmov    %rax,%rdi\n   33d69:\tcall   *0x54469(%rip)        # 881d8 <_DYNAMIC+0x338>\n   33d6f:\tlea    0x5162a(%rip),%rdx        # 853a0 <anon.24a5a6c0ba4891b70d8c6a6ff345635a.2.llvm.14883691188796083047+0x2a0>\n   33d76:\tmov    $0x21,%esi\n   33d7b:\tmov    %r8,%rdi\n   33d7e:\tcall   *0x54454(%rip)        # 881d8 <_DYNAMIC+0x338>\n",
+    "instructions": [
+      [
+        211888,
+        "push",
+        "%rax"
+      ],
+      [
+        211889,
+        "mov",
+        "(%rdi),%rax"
+      ],
+      [
+        211892,
+        "movabs",
+        "$0x8000000000000000,%rcx"
+      ],
+      [
+        211902,
+        "xor",
+        "%rax,%rcx"
+      ],
+      [
+        211905,
+        "test",
+        "%rax,%rax"
+      ],
+      [
+        211908,
+        "mov",
+        "$0x1,%eax"
+      ],
+      [
+        211913,
+        "cmovs",
+        "%rcx,%rax"
+      ],
+      [
+        211917,
+        "test",
+        "%rax,%rax"
+      ],
+      [
+        211920,
+        "je",
+        "33c18 <<horizon_core::paletted::PalettedContainer>::get+0x68>"
+      ],
+      [
+        211922,
+        "cmp",
+        "$0x1,%rax"
+      ],
+      [
+        211926,
+        "jne",
+        "33c1d <<horizon_core::paletted::PalettedContainer>::get+0x6d>"
+      ],
+      [
+        211928,
+        "movzbl",
+        "0x32(%rdi),%eax"
+      ],
+      [
+        211932,
+        "lea",
+        "-0x1(%rax),%ecx"
+      ],
+      [
+        211935,
+        "mov",
+        "%eax,%edx"
+      ],
+      [
+        211937,
+        "xor",
+        "%cl,%dl"
+      ],
+      [
+        211939,
+        "cmp",
+        "%cl,%dl"
+      ],
+      [
+        211941,
+        "jbe",
+        "33c64 <<horizon_core::paletted::PalettedContainer>::get+0xb4>"
+      ],
+      [
+        211943,
+        "lea",
+        "0x100(%rax),%ecx"
+      ],
+      [
+        211949,
+        "tzcnt",
+        "%ecx,%r8d"
+      ],
+      [
+        211954,
+        "mov",
+        "$0x6,%cl"
+      ],
+      [
+        211956,
+        "sub",
+        "%r8b,%cl"
+      ],
+      [
+        211959,
+        "mov",
+        "%rsi,%r9"
+      ],
+      [
+        211962,
+        "shr",
+        "%cl,%r9"
+      ],
+      [
+        211965,
+        "mov",
+        "$0x40,%edx"
+      ],
+      [
+        211970,
+        "mov",
+        "%r8d,%ecx"
+      ],
+      [
+        211973,
+        "shr",
+        "%cl,%rdx"
+      ],
+      [
+        211976,
+        "mov",
+        "$0xffffffff,%ecx"
+      ],
+      [
+        211981,
+        "add",
+        "%edx,%ecx"
+      ],
+      [
+        211983,
+        "and",
+        "%ecx,%esi"
+      ],
+      [
+        211985,
+        "mov",
+        "%r8d,%ecx"
+      ],
+      [
+        211988,
+        "shl",
+        "%cl,%esi"
+      ],
+      [
+        211990,
+        "jmp",
+        "33c8c <<horizon_core::paletted::PalettedContainer>::get+0xdc>"
+      ],
+      [
+        211992,
+        "mov",
+        "0x8(%rdi),%eax"
+      ],
+      [
+        211995,
+        "pop",
+        "%rcx"
+      ],
+      [
+        211996,
+        "ret",
+        ""
+      ],
+      [
+        211997,
+        "movzbl",
+        "0x32(%rdi),%r8d"
+      ],
+      [
+        212002,
+        "lea",
+        "-0x1(%r8),%eax"
+      ],
+      [
+        212006,
+        "mov",
+        "%r8d,%ecx"
+      ],
+      [
+        212009,
+        "xor",
+        "%al,%cl"
+      ],
+      [
+        212011,
+        "cmp",
+        "%al,%cl"
+      ],
+      [
+        212013,
+        "jbe",
+        "33ccf <<horizon_core::paletted::PalettedContainer>::get+0x11f>"
+      ],
+      [
+        212019,
+        "lea",
+        "0x100(%r8),%eax"
+      ],
+      [
+        212026,
+        "tzcnt",
+        "%eax,%eax"
+      ],
+      [
+        212030,
+        "mov",
+        "$0x6,%cl"
+      ],
+      [
+        212032,
+        "sub",
+        "%al,%cl"
+      ],
+      [
+        212034,
+        "mov",
+        "%rsi,%r9"
+      ],
+      [
+        212037,
+        "shr",
+        "%cl,%r9"
+      ],
+      [
+        212040,
+        "mov",
+        "$0x40,%edx"
+      ],
+      [
+        212045,
+        "mov",
+        "%eax,%ecx"
+      ],
+      [
+        212047,
+        "shr",
+        "%cl,%rdx"
+      ],
+      [
+        212050,
+        "mov",
+        "$0xffffffff,%ecx"
+      ],
+      [
+        212055,
+        "add",
+        "%edx,%ecx"
+      ],
+      [
+        212057,
+        "and",
+        "%ecx,%esi"
+      ],
+      [
+        212059,
+        "mov",
+        "%eax,%ecx"
+      ],
+      [
+        212061,
+        "shl",
+        "%cl,%esi"
+      ],
+      [
+        212063,
+        "jmp",
+        "33cfb <<horizon_core::paletted::PalettedContainer>::get+0x14b>"
+      ],
+      [
+        212068,
+        "cmp",
+        "$0x21,%al"
+      ],
+      [
+        212070,
+        "jae",
+        "33d5a <<horizon_core::paletted::PalettedContainer>::get+0x1aa>"
+      ],
+      [
+        212076,
+        "lea",
+        "-0x20f57(%rip),%rcx"
+      ],
+      [
+        212083,
+        "mov",
+        "(%rcx,%rax,8),%r9d"
+      ],
+      [
+        212087,
+        "imul",
+        "%esi,%r9d"
+      ],
+      [
+        212091,
+        "shr",
+        "$0x14,%r9d"
+      ],
+      [
+        212095,
+        "imul",
+        "%eax,%esi"
+      ],
+      [
+        212098,
+        "mov",
+        "%r9d,%edx"
+      ],
+      [
+        212101,
+        "imul",
+        "0x4(%rcx,%rax,8),%edx"
+      ],
+      [
+        212106,
+        "sub",
+        "%edx,%esi"
+      ],
+      [
+        212108,
+        "mov",
+        "0x28(%rdi),%rcx"
+      ],
+      [
+        212112,
+        "cmp",
+        "%rcx,%r9"
+      ],
+      [
+        212115,
+        "jae",
+        "33d24 <<horizon_core::paletted::PalettedContainer>::get+0x174>"
+      ],
+      [
+        212121,
+        "mov",
+        "0x20(%rdi),%rcx"
+      ],
+      [
+        212125,
+        "mov",
+        "(%rcx,%r9,8),%rdx"
+      ],
+      [
+        212129,
+        "mov",
+        "%esi,%ecx"
+      ],
+      [
+        212131,
+        "shr",
+        "%cl,%rdx"
+      ],
+      [
+        212134,
+        "mov",
+        "$0xffffffffffffffff,%r8"
+      ],
+      [
+        212141,
+        "mov",
+        "%eax,%ecx"
+      ],
+      [
+        212143,
+        "shl",
+        "%cl,%r8"
+      ],
+      [
+        212146,
+        "mov",
+        "0x10(%rdi),%rsi"
+      ],
+      [
+        212150,
+        "not",
+        "%r8"
+      ],
+      [
+        212153,
+        "and",
+        "%rdx,%r8"
+      ],
+      [
+        212156,
+        "cmp",
+        "%rsi,%r8"
+      ],
+      [
+        212159,
+        "jae",
+        "33d4a <<horizon_core::paletted::PalettedContainer>::get+0x19a>"
+      ],
+      [
+        212165,
+        "mov",
+        "0x8(%rdi),%rax"
+      ],
+      [
+        212169,
+        "mov",
+        "(%rax,%r8,4),%eax"
+      ],
+      [
+        212173,
+        "pop",
+        "%rcx"
+      ],
+      [
+        212174,
+        "ret",
+        ""
+      ],
+      [
+        212175,
+        "cmp",
+        "$0x21,%r8b"
+      ],
+      [
+        212179,
+        "jae",
+        "33d6f <<horizon_core::paletted::PalettedContainer>::get+0x1bf>"
+      ],
+      [
+        212185,
+        "lea",
+        "-0x20fc4(%rip),%rax"
+      ],
+      [
+        212192,
+        "mov",
+        "(%rax,%r8,8),%r9d"
+      ],
+      [
+        212196,
+        "imul",
+        "%esi,%r9d"
+      ],
+      [
+        212200,
+        "shr",
+        "$0x14,%r9d"
+      ],
+      [
+        212204,
+        "imul",
+        "%r8d,%esi"
+      ],
+      [
+        212208,
+        "mov",
+        "%r9d,%ecx"
+      ],
+      [
+        212211,
+        "imul",
+        "0x4(%rax,%r8,8),%ecx"
+      ],
+      [
+        212217,
+        "sub",
+        "%ecx,%esi"
+      ],
+      [
+        212219,
+        "mov",
+        "0x28(%rdi),%rax"
+      ],
+      [
+        212223,
+        "cmp",
+        "%rax,%r9"
+      ],
+      [
+        212226,
+        "jae",
+        "33d37 <<horizon_core::paletted::PalettedContainer>::get+0x187>"
+      ],
+      [
+        212228,
+        "mov",
+        "0x20(%rdi),%rax"
+      ],
+      [
+        212232,
+        "mov",
+        "(%rax,%r9,8),%rax"
+      ],
+      [
+        212236,
+        "mov",
+        "%esi,%ecx"
+      ],
+      [
+        212238,
+        "shr",
+        "%cl,%rax"
+      ],
+      [
+        212241,
+        "mov",
+        "$0xffffffffffffffff,%rdx"
+      ],
+      [
+        212248,
+        "mov",
+        "%r8d,%ecx"
+      ],
+      [
+        212251,
+        "shl",
+        "%cl,%rdx"
+      ],
+      [
+        212254,
+        "not",
+        "%edx"
+      ],
+      [
+        212256,
+        "and",
+        "%edx,%eax"
+      ],
+      [
+        212258,
+        "pop",
+        "%rcx"
+      ],
+      [
+        212259,
+        "ret",
+        ""
+      ],
+      [
+        212260,
+        "lea",
+        "0x5165d(%rip),%rdx"
+      ],
+      [
+        212267,
+        "mov",
+        "%r9,%rdi"
+      ],
+      [
+        212270,
+        "mov",
+        "%rcx,%rsi"
+      ],
+      [
+        212273,
+        "call",
+        "*0x544a1(%rip)"
+      ],
+      [
+        212279,
+        "lea",
+        "0x5164a(%rip),%rdx"
+      ],
+      [
+        212286,
+        "mov",
+        "%r9,%rdi"
+      ],
+      [
+        212289,
+        "mov",
+        "%rax,%rsi"
+      ],
+      [
+        212292,
+        "call",
+        "*0x5448e(%rip)"
+      ],
+      [
+        212298,
+        "lea",
+        "0x5161f(%rip),%rdx"
+      ],
+      [
+        212305,
+        "mov",
+        "%r8,%rdi"
+      ],
+      [
+        212308,
+        "call",
+        "*0x5447e(%rip)"
+      ],
+      [
+        212314,
+        "lea",
+        "0x5163f(%rip),%rdx"
+      ],
+      [
+        212321,
+        "mov",
+        "$0x21,%esi"
+      ],
+      [
+        212326,
+        "mov",
+        "%rax,%rdi"
+      ],
+      [
+        212329,
+        "call",
+        "*0x54469(%rip)"
+      ],
+      [
+        212335,
+        "lea",
+        "0x5162a(%rip),%rdx"
+      ],
+      [
+        212342,
+        "mov",
+        "$0x21,%esi"
+      ],
+      [
+        212347,
+        "mov",
+        "%r8,%rdi"
+      ],
+      [
+        212350,
+        "call",
+        "*0x54454(%rip)"
+      ]
+    ]
+  },
+  "candidate_constructor": {
+    "command": [
+      "objdump",
+      "-d",
+      "-C",
+      "--no-show-raw-insn",
+      "--start-address=0x3a4e0",
+      "--stop-address=0x3a542",
+      "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/paletted_mutation_bench"
+    ],
+    "assembly": "\n/workspace/scratch/385da34ebe58/horizon/target/fast/examples/paletted_mutation_bench:     file format elf64-x86-64\n\n\nDisassembly of section .text:\n\n000000000003a4e0 <<horizon_core::paletted::PalettedContainer>::new>:\n   3a4e0:\tmov    $0x1,%r8d\n   3a4e6:\tlock xadd %r8,0x4f711(%rip)        # 89c00 <<horizon_core::paletted::Identity as core::default::Default>::default::NEXT>\n   3a4ef:\tmov    %rdi,%rax\n   3a4f2:\tmovabs $0x8000000000000000,%rdi\n   3a4fc:\tmov    %rdi,(%rax)\n   3a4ff:\tmov    %ecx,0x8(%rax)\n   3a502:\tmovq   $0x0,0x18(%rax)\n   3a50a:\tmovq   $0x8,0x20(%rax)\n   3a512:\tmovq   $0x0,0x28(%rax)\n   3a51a:\tmov    %sil,0x30(%rax)\n   3a51e:\tmov    %dl,0x31(%rax)\n   3a521:\tmovw   $0x0,0x32(%rax)\n   3a527:\tmov    %r8,0x38(%rax)\n   3a52b:\tmovl   $0x0,0x40(%rax)\n   3a532:\tmovl   $0x3,0x50(%rax)\n   3a539:\tmovq   $0x0,0x58(%rax)\n   3a541:\tret\n",
+    "instructions": [
+      [
+        238816,
+        "mov",
+        "$0x1,%r8d"
+      ],
+      [
+        238822,
+        "lock",
+        "xadd %r8,0x4f711(%rip)"
+      ],
+      [
+        238831,
+        "mov",
+        "%rdi,%rax"
+      ],
+      [
+        238834,
+        "movabs",
+        "$0x8000000000000000,%rdi"
+      ],
+      [
+        238844,
+        "mov",
+        "%rdi,(%rax)"
+      ],
+      [
+        238847,
+        "mov",
+        "%ecx,0x8(%rax)"
+      ],
+      [
+        238850,
+        "movq",
+        "$0x0,0x18(%rax)"
+      ],
+      [
+        238858,
+        "movq",
+        "$0x8,0x20(%rax)"
+      ],
+      [
+        238866,
+        "movq",
+        "$0x0,0x28(%rax)"
+      ],
+      [
+        238874,
+        "mov",
+        "%sil,0x30(%rax)"
+      ],
+      [
+        238878,
+        "mov",
+        "%dl,0x31(%rax)"
+      ],
+      [
+        238881,
+        "movw",
+        "$0x0,0x32(%rax)"
+      ],
+      [
+        238887,
+        "mov",
+        "%r8,0x38(%rax)"
+      ],
+      [
+        238891,
+        "movl",
+        "$0x0,0x40(%rax)"
+      ],
+      [
+        238898,
+        "movl",
+        "$0x3,0x50(%rax)"
+      ],
+      [
+        238905,
+        "movq",
+        "$0x0,0x58(%rax)"
+      ],
+      [
+        238913,
+        "ret",
+        ""
+      ]
+    ]
+  },
+  "candidate_loop_instructions": [
+    [
+      205296,
+      "mov",
+      "0x0(%rbp,%r14,1),%rsi"
+    ],
+    [
+      205301,
+      "mov",
+      "%r15,%rdi"
+    ],
+    [
+      205304,
+      "call",
+      "33bb0 <<horizon_core::paletted::PalettedContainer>::get>"
+    ],
+    [
+      205309,
+      "mov",
+      "%eax,%eax"
+    ],
+    [
+      205311,
+      "add",
+      "%rax,%r12"
+    ],
+    [
+      205314,
+      "add",
+      "$0x10,%r14"
+    ],
+    [
+      205318,
+      "cmp",
+      "%r14,%rbx"
+    ],
+    [
+      205321,
+      "jne",
+      "321f0 <paletted_mutation_bench::sample+0xd20>"
+    ]
+  ],
+  "verified_get_field_offsets": {
+    "0": "PALETTE_TAG",
+    "8": "PALETTE_DATA_OR_SINGLE",
+    "16": "PALETTE_LEN",
+    "32": "WORDS_DATA",
+    "40": "WORDS_LEN",
+    "50": "BITS"
+  },
+  "loop_equal_after_index_and_sum_renaming_only": false,
+  "old_loop_with_all_roles": [
+    "mov 0x0(%rbp,%INDEX,1),%rsi",
+    "mov %SELF,%rdi",
+    "call GET",
+    "mov %eax,%eax",
+    "add %rax,%SUM",
+    "add $0x10,%INDEX",
+    "cmp %INDEX,%END",
+    "jne instruction[0]"
+  ],
+  "candidate_loop_with_all_roles": [
+    "mov 0x0(%rbp,%INDEX,1),%rsi",
+    "mov %SELF,%rdi",
+    "call GET",
+    "mov %eax,%eax",
+    "add %rax,%SUM",
+    "add $0x10,%INDEX",
+    "cmp %INDEX,%END",
+    "jne instruction[0]"
+  ]
+}

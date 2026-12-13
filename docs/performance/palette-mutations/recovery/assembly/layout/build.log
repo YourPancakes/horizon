@@ -1,0 +1,4 @@
+   Compiling horizon-core v0.1.0 (/workspace/scratch/385da34ebe58/horizon/crates/horizon-core)
+   Compiling horizon-assets v0.1.0 (/workspace/scratch/385da34ebe58/horizon/crates/horizon-assets)
+   Compiling horizon-world v0.1.0 (/workspace/scratch/385da34ebe58/horizon/crates/horizon-world)
+    Finished `fast` profile [optimized] target(s) in 12.81s

@@ -1,0 +1,31 @@
+{
+  "benchmark": "paletted_mutation_bench",
+  "container_inline_bytes": 96,
+  "modes": [
+    {
+      "case": "random_writes/dense/1",
+      "distinct_values": 1,
+      "entries": 4096,
+      "global_bits": 16,
+      "heap_bytes": {
+        "after": 0,
+        "read_only": 0,
+        "warm": 0
+      },
+      "ns_per_operation": {
+        "mad": 0.0,
+        "median": 1.9096679687500002,
+        "samples": [
+          1.9096679687500002
+        ]
+      },
+      "old_value_sum": "0000000000011000",
+      "operation": "set",
+      "operations_per_sample": 4096,
+      "values_digest": "238c9a4963e2a325",
+      "wire_digest": "27a27f81fae6a3ff"
+    }
+  ],
+  "repeats": 1,
+  "rounds": 1
+}

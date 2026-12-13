@@ -1,0 +1,7 @@
+1/6 core/read/dense/16: 1.0082x; slower pairs 8/16; rounds 4494
+2/6 core/read/dense/64: 1.0050x; slower pairs 6/16; rounds 4988
+3/6 core/read/dense/256: 1.0033x; slower pairs 6/16; rounds 4494
+4/6 world/fill/8: 1.0041x; slower pairs 10/16; rounds 188
+5/6 world/fill_run/4: 0.9971x; slower pairs 8/16; rounds 369
+6/6 world/recycle/4: 0.9887x; slower pairs 8/16; rounds 207469
+Verified 6 cases and 62 hashed artifacts; all retained samples and checks match.

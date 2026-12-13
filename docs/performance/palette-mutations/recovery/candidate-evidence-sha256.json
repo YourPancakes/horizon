@@ -1,0 +1,186 @@
+{
+  "assembly/layout/assembly-comparison.json": {
+    "bytes": 26528,
+    "sha256": "21aef89369f17bacd868967b28057545a5b651d898b5eba8d0f0797fcd874228"
+  },
+  "assembly/layout/before.json": {
+    "bytes": 1474,
+    "sha256": "8c7188f7840fbfdcdf638338c23ddee224e52e577118780c035cdd30f9f07239"
+  },
+  "assembly/layout/build-result.json": {
+    "bytes": 3577,
+    "sha256": "4c4badcae639c1abf3af023bb05fca29f2803dc2bfaea93fd786f6418d94b89c"
+  },
+  "assembly/layout/build-start.json": {
+    "bytes": 1992,
+    "sha256": "e2ccc90f4066cca6a5a7e3ff61f1bb5fd4078c5c47c9e06a405fb549dc80b84b"
+  },
+  "assembly/layout/build.log": {
+    "bytes": 351,
+    "sha256": "93c07ec1a2ade2fa0f96dbc46f7eead2d505bf2d57d6c8264223a2fb3f45bd0a"
+  },
+  "assembly/layout/candidate-get.asm": {
+    "bytes": 5227,
+    "sha256": "2eafafcf34a5a23408e4ae6e6be80f94aabe10c47260453c1d99a3ede3da361a"
+  },
+  "assembly/layout/candidate-new.asm": {
+    "bytes": 848,
+    "sha256": "b404603239199a328241f9147947dbefa2eccd5f04a19e799be5ab28187f4596"
+  },
+  "assembly/layout/candidate-read-loop.asm": {
+    "bytes": 265,
+    "sha256": "2d3ede0b2e6065587929425d5c53404992ad7f46e89112a8a69bcff3bdb674b3"
+  },
+  "assembly/layout/findings.md": {
+    "bytes": 2247,
+    "sha256": "e441090e929e4aff89622611f5315bd2c2fa628d0eac2600cfb11f77044b0080"
+  },
+  "assembly/layout/freeze.json": {
+    "bytes": 1861,
+    "sha256": "53d746ff038f720fe5cd49a95e2f5fd39dd0664ac69fa989fc3757603410ddb6"
+  },
+  "assembly/layout/layout-smoke-result.json": {
+    "bytes": 769,
+    "sha256": "1814dad7412829dff95ae01bce0a13ad65d350bc213ba16019005019d4a7ca5b"
+  },
+  "assembly/layout/layout-smoke.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "assembly/layout/layout-smoke.stdout.json": {
+    "bytes": 690,
+    "sha256": "50a29a40a5aaa399a97a32f4dcaec2ffc7d5fd4ba3cc1f05dbcc08c7377585ce"
+  },
+  "assembly/layout/source-freeze.json": {
+    "bytes": 1155,
+    "sha256": "e6f800cf1f2423a75636e1b16e8128e67c6e188a8ec1a2b28708dcb7bd944aed"
+  },
+  "assembly/read-before/baseline-frame.asm": {
+    "bytes": 376,
+    "sha256": "f699a6136fccaf76113ec9ab4d0b63c1cba71e919201a110c3ff692c970dc43a"
+  },
+  "assembly/read-before/baseline-get.asm": {
+    "bytes": 5245,
+    "sha256": "fa74eefebf642afe7679f8211292e9694c972d21daa38f5fb95543c33b69070a"
+  },
+  "assembly/read-before/baseline-loop.asm": {
+    "bytes": 533,
+    "sha256": "0ec63c9a1498253da1a7060e40f19a3bb62c57746984d21c68eaa87dcb36eb5c"
+  },
+  "assembly/read-before/baseline-read.asm": {
+    "bytes": 1499,
+    "sha256": "0b0d7f043966d0a5e61fce7f0713bd07a3c65bea36785bc36e8fc52be2d8e463"
+  },
+  "assembly/read-before/candidate-frame.asm": {
+    "bytes": 362,
+    "sha256": "e589307be6b3e542e8af8de130234b923c751877d5283397d87ebe890ef369ca"
+  },
+  "assembly/read-before/candidate-get.asm": {
+    "bytes": 5231,
+    "sha256": "150fa7141f8a631d7cad14468f2ff1398bbe141d2b4e67bf841175b86121ceda"
+  },
+  "assembly/read-before/candidate-loop.asm": {
+    "bytes": 519,
+    "sha256": "508984b097d6e43d658ae0fc3af68d0cc66008057fea1c28c8829afead6f38af"
+  },
+  "assembly/read-before/candidate-new.asm": {
+    "bytes": 848,
+    "sha256": "737db0afd85625534e8d523af25d2484ec0e6f1b5abd909a2f3daa48daf37924"
+  },
+  "assembly/read-before/candidate-read.asm": {
+    "bytes": 1481,
+    "sha256": "d1a12d9208df4646bdea0a56a9b641f576543abadcd61dcf98a35e3b66dcd93c"
+  },
+  "assembly/read-before/evidence.json": {
+    "bytes": 67181,
+    "sha256": "68c898bf92b5ca9b91b17239cffa073cfcd199294d625cd8c97b4454b63ed1a6"
+  },
+  "assembly/read-before/findings.md": {
+    "bytes": 2786,
+    "sha256": "0fb19537d0805ac6f08252edb308c1ca05f5dd154ef1a3679ec364441bc4f5df"
+  },
+  "assembly/read-before/layout-proposal.md": {
+    "bytes": 2292,
+    "sha256": "369e9285ab883bcc3fa01df13ea5544eab367dfa79089c9652a6231b4edc7a36"
+  },
+  "assembly/value-first/after-fill_run.asm": {
+    "bytes": 15187,
+    "sha256": "397bcd64b8494bcbbbe7d37b6b53064216a9540cb4e27b005cc531c7b4e71a92"
+  },
+  "assembly/value-first/after-set.asm": {
+    "bytes": 16623,
+    "sha256": "fb84c6640b0dd4c77e9da3474aa90381330215e5d2ccf5344041b528b52f36e1"
+  },
+  "assembly/value-first/after-set_indexed.asm": {
+    "bytes": 19118,
+    "sha256": "2e76c9129a200d6868ac8342d7de33d68fee39e8bf380af2a7499ed007f36342"
+  },
+  "assembly/value-first/assembly-after.json": {
+    "bytes": 3328,
+    "sha256": "07a13e52320b7a4b6f7ea0fd04d1060e4917f767016f09c4513a28c1a0dc7278"
+  },
+  "assembly/value-first/before-fill_run.asm": {
+    "bytes": 15187,
+    "sha256": "733d0051abb6cb7ba2210ecd2d32898ad37d311ac0c3adfde651926af9e23061"
+  },
+  "assembly/value-first/before-set.asm": {
+    "bytes": 16631,
+    "sha256": "e34dc46cdaa14aa0711ebcdedb5104a8a10ccf0577d7f037671be300e6d2ae45"
+  },
+  "assembly/value-first/before-set_indexed.asm": {
+    "bytes": 19136,
+    "sha256": "1c8e02b4f7df1ee2a4a970a5ec924bd46f0755088e7ba79d0515c33bed6473bd"
+  },
+  "assembly/value-first/build-result.json": {
+    "bytes": 1345,
+    "sha256": "cb9b7be04629c744a737eee3d86cc43c7f08fc912d16d7b12295554d116d1024"
+  },
+  "assembly/value-first/build-start.json": {
+    "bytes": 1238,
+    "sha256": "853c9b32089381edb96c92a863e86a76f170c2050383b0650bd700bbc47a20b7"
+  },
+  "assembly/value-first/build.log": {
+    "bytes": 157,
+    "sha256": "e19654d6aa0f604069b977beb95994c3a76066328ee0bfb3e3f597538c780bf2"
+  },
+  "assembly/value-first/edit.json": {
+    "bytes": 879,
+    "sha256": "378f6cab3f1c1661cdc84ee9a3151daa5c1452d4bb909618e88c3e1e737ce063"
+  },
+  "assembly/value-first/findings.md": {
+    "bytes": 4124,
+    "sha256": "4243318d0cbab1c0dcee579ba8151010601decd6977d3afe96aac8f111622f59"
+  },
+  "environment/horizon-native-deps/README.md": {
+    "bytes": 3831,
+    "sha256": "f895bfe8bdaaa880d521b821b38013b59fe92eff9ebd9a18a298840bb61eb179"
+  },
+  "environment/horizon-native-deps/launcher-extension-manifest.json": {
+    "bytes": 6071,
+    "sha256": "519af0f243a83c14d5f57656004432b871cf15a0021e2469ff84123caefb6a04"
+  },
+  "environment/horizon-native-deps/package-manifest.json": {
+    "bytes": 19649,
+    "sha256": "ea1f3f6de96abd89366ba050ed2ee6356a1aac45ade77cc4e647cdfca9753183"
+  },
+  "environment/horizon-native-deps/recovery-summary.json": {
+    "bytes": 423,
+    "sha256": "e7c45d0395d7192f9e4272ab28a3cf64d764cd249d75a79a5016fabb8fb5a6ad"
+  },
+  "environment/horizon-native-deps/resolution-validation.json": {
+    "bytes": 57774,
+    "sha256": "7e5d1307e00b98ed8d78fd7c435f74f19996a93a5b952fabc137cdd2c535ef18"
+  },
+  "environment/horizon-rust-toolchain/README.md": {
+    "bytes": 1760,
+    "sha256": "5dbb0e9c912a59f4d135876c74e3f3d061acfc35bfa54245a5f210eab05d6f54"
+  },
+  "environment/horizon-rust-toolchain/installed-toolchain.json": {
+    "bytes": 1180,
+    "sha256": "e078f5ca56fb0fe472f5eb3d8d3b8d4bf15ddc90164a9d7f8960032dc6fd7f31"
+  },
+  "assembly/layout/layout-patch.json": {
+    "bytes": 851,
+    "sha256": "39773a43fe517536c4be535f4bf7b3eea1cc366f20ceae81f8f8013439acb792"
+  }
+}

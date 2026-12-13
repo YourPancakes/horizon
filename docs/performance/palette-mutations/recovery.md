@@ -1,18 +1,23 @@
-# Palette regression follow-up recovery
+# Palette mutation regression follow-up
 
-The small-palette follow-up is being validated again after the execution environment was replaced before its commit was published. The uncommitted source, raw measurements and validation logs from that environment were lost. Historical summaries are not measurements of the reconstructed source.
+The follow-up is being validated on reconstructed source after an earlier execution environment was lost. Unpublished results from that environment are not used as evidence for this source.
 
-This checkpoint restores the intended implementation:
+## Current candidate
 
-- Direct uniform and small-palette write paths, fused packed replacement, and a grouped scan for cold large clones.
-- Separate scalar and indexed world paths, cached-target writes, and validation before invalid writes can mutate storage or allocate an index.
-- Deferred retired-index cleanup with guarded slot reuse and one-pass probe-cluster deletion.
-- A full-width, eight-byte world cache and the existing vertical-fill count/order semantics.
+- Uniform and small-palette paths, grouped cold-clone lookup, fused packed replacement, and deferred index cleanup retain the original mutation and encoding rules.
+- Resolved world writes are inlined. The earlier extra call and its five-register save/restore sequence are gone.
+- Small world lookup compares the value before checking its count; emitted code skips the count probe on nonmatches.
+- Core read fields occupy offsets 0–50 in an explicit private-field layout. The measured container size stays 96 bytes; `get` retains the same instruction count. Eight-byte alignment does not guarantee a single cache line.
 
-Independent model, wire/NBT, alias, padding, invalid-write, cache and recycling coverage accompanies the code. Both optimized benchmark builds pass. The first fresh [95-case paired comparison](fresh-followup/summary.md) completed with all content and fingerprint checks passing, but it found remaining small-world mutation regressions, including 15–16-state writes, fills, recycling and clearing. The complete raw archive is retained. These findings require another code change before this work can be considered regression-free; functional tests and the final repository gate remain pending.
+Both optimized examples build. [Value-first code-generation evidence](recovery/assembly/value-first/findings.md), [core layout evidence](recovery/assembly/layout/findings.md), exact source hashes and build logs are retained. Performance results for these final two changes and functional validation are pending.
 
-The [original optimization report](../palette-mutations.md) and its data describe the earlier published implementation, not this checkpoint.
+## Preserved comparisons
 
-## First measured correction
+| Source | Comparison | Result |
+| --- | --- | --- |
+| `571ae76` | [First 95 cases](fresh-followup/summary.md) | 71 lower and 24 higher pooled medians; small-world losses remained. |
+| `29eb2df` | [Inlined-write 95 cases](fresh-inline/summary.md) | 84 lower and 11 higher pooled medians. |
+| `29eb2df` | [Longer 20-case comparison](fresh-inline-residual/comparison/summary.md) | 13 lower and 7 higher medians; fill/4, fill/8, recycle/4 and read/16 remained adverse. |
+| Same executable on both labels | [Baseline A/A](fresh-inline-residual/baseline-aa/summary.md), [candidate A/A](fresh-inline-residual/candidate-aa/summary.md) | Variation is retained; different environment hashes prevent a clean explanation of the comparison's fill-run/4 bands. |
 
-Assembly inspection found that the shared write helper was still called on cached and scalar writes, adding its own five-register save/restore sequence. A single attribute change forces that helper to be inlined. The optimized rebuild passes and confirms the calls are gone; `set` grows from 1,024 to 1,486 bytes. [Build and assembly evidence](recovery/assembly/inline/findings.md) is retained. A second complete 95-case comparison and functional validation are pending.
+All samples, process outputs, paired directions, memory observations, content checks and fingerprints remain in their archives. These are component workloads; whole-game FPS and tick-time changes are not measured. The next full comparison and 17 predefined controls will share one captured environment.

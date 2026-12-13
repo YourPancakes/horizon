@@ -1,0 +1,14 @@
+{
+  "archive_count": 54,
+  "archive_bytes": 12939788,
+  "extension_archive_count": 16,
+  "extension_archive_bytes": 4594448,
+  "pkgconfig_modules_checked": 33,
+  "runtime_libraries_checked": 28,
+  "dynamic_executables_checked": 1,
+  "genuine_pkgconfig_files": 62,
+  "initial_pkgconfig_unchanged": true,
+  "errors": [],
+  "completed_at_utc": "2026-12-13T11:54:04.314491+00:00",
+  "rust_builds_tests_benchmarks_run": false
+}

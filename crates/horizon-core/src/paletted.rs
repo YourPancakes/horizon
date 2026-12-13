@@ -497,16 +497,18 @@ fn cold_palette_id(list: &[u32], value: u32) -> Option<usize> {
         .map(|offset| groups.len() * 4 + offset)
 }
 
+// Keep the palette, packed words and width in a compact prefix for reads.
 #[derive(Clone, Debug)]
+#[repr(C)]
 pub struct PalettedContainer {
-    strategy: Strategy,
-    bits: u8,
     palette: Palette,
     words: Vec<u64>,
+    strategy: Strategy,
+    bits: u8,
+    packed_once: Seen,
     /// Which container this is, and how many writes it has had (see [`Identity`]).
     identity: Identity,
     saved_nbt: OnceLock<Saved>,
-    packed_once: Seen,
     lookup: PaletteLookup,
 }
 impl PalettedContainer {

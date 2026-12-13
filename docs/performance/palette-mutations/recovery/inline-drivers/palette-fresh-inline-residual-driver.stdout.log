@@ -1,0 +1,21 @@
+1/20 core/clone_warm/dense/16: 1.0565x; slower pairs 1/16; rounds 7093
+2/20 core/clone_warm_and_edit/dense/16: 1.0038x; slower pairs 7/16; rounds 8713
+3/20 core/read/dense/16: 0.9779x; slower pairs 12/16; rounds 4499
+4/20 core/clone_warm/dense/64: 1.0506x; slower pairs 2/16; rounds 6451
+5/20 core/clone_warm_and_edit/dense/64: 1.0264x; slower pairs 5/16; rounds 6775
+6/20 core/read/dense/64: 0.9998x; slower pairs 11/16; rounds 4984
+7/20 core/clone_warm/dense/256: 1.0424x; slower pairs 1/16; rounds 6074
+8/20 core/clone_warm_and_edit/dense/256: 1.4126x; slower pairs 0/16; rounds 5234
+9/20 core/read/dense/256: 1.0084x; slower pairs 8/16; rounds 4494
+10/20 world/random_writes/8: 1.0130x; slower pairs 5/16; rounds 1262
+11/20 world/random_writes/16: 1.0057x; slower pairs 7/16; rounds 1016
+12/20 world/fill/4: 0.9661x; slower pairs 12/16; rounds 222
+13/20 world/fill/8: 0.9750x; slower pairs 12/16; rounds 188
+14/20 world/fill_run/4: 0.8614x; slower pairs 9/16; rounds 359
+15/20 world/recycle/4: 0.9715x; slower pairs 12/16; rounds 217392
+16/20 world/collapse_runs/16: 0.9954x; slower pairs 8/16; rounds 566
+17/20 world/collapse_runs/256: 1.0525x; slower pairs 4/16; rounds 512
+18/20 world/read/16: 1.0061x; slower pairs 8/16; rounds 9886
+19/20 world/read/64: 1.0137x; slower pairs 6/16; rounds 7279
+20/20 world/read/256: 1.0030x; slower pairs 8/16; rounds 9886
+Verified 20 cases and 188 hashed artifacts; all retained samples and checks match.

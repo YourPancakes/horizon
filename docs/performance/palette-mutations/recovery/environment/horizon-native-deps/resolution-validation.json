@@ -1,0 +1,1346 @@
+{
+  "modules": {
+    "alsa": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "alsa"
+        ],
+        "exit_code": 0,
+        "output": "1.2.14\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "alsa"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lasound \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "alsa"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lasound -lm -lpthread -lrt \n"
+      }
+    },
+    "libudev": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "libudev"
+        ],
+        "exit_code": 0,
+        "output": "257\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "libudev"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -ludev \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "libudev"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -ludev -lrt -pthread \n"
+      }
+    },
+    "libcap": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "libcap"
+        ],
+        "exit_code": 0,
+        "output": "2.75\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "libcap"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lcap \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "libcap"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lcap \n"
+      }
+    },
+    "libpsx": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "libpsx"
+        ],
+        "exit_code": 0,
+        "output": "2.75\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "libpsx"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -Wl,--no-as-needed -Wl,--whole-archive -lpsx -Wl,--no-whole-archive -Wl,--as-needed -lpthread \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "libpsx"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -Wl,--no-as-needed -Wl,--whole-archive -lpsx -Wl,--no-whole-archive -Wl,--as-needed -lpthread \n"
+      }
+    },
+    "fontconfig": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "fontconfig"
+        ],
+        "exit_code": 0,
+        "output": "2.15.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "fontconfig"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/freetype2 -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/libpng16 -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lfontconfig -lfreetype \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "fontconfig"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/freetype2 -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/libpng16 -DXML_STATIC -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lfontconfig -lfreetype -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lz -lbz2 -lpng16 -lz -lm -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lz -lbrotlidec -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlicommon -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lexpat -lm \n"
+      }
+    },
+    "freetype2": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "freetype2"
+        ],
+        "exit_code": 0,
+        "output": "26.2.20\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "freetype2"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/freetype2 -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/libpng16 -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lfreetype \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "freetype2"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/freetype2 -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/libpng16 -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lfreetype -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lz -lbz2 -lpng16 -lz -lm -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lz -lbrotlidec -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlicommon \n"
+      }
+    },
+    "libpng": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "libpng"
+        ],
+        "exit_code": 0,
+        "output": "1.6.48\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "libpng"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/libpng16 -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lpng16 \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "libpng"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/libpng16 -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lpng16 -lz -lm -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lz \n"
+      }
+    },
+    "libpng16": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "libpng16"
+        ],
+        "exit_code": 0,
+        "output": "1.6.48\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "libpng16"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/libpng16 -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lpng16 \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "libpng16"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/libpng16 -I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lpng16 -lz -lm -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lz \n"
+      }
+    },
+    "expat": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "expat"
+        ],
+        "exit_code": 0,
+        "output": "2.9.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "expat"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lexpat \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "expat"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -DXML_STATIC -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lexpat -lm \n"
+      }
+    },
+    "bzip2": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "bzip2"
+        ],
+        "exit_code": 0,
+        "output": "1.0.8\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "bzip2"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbz2 \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "bzip2"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbz2 \n"
+      }
+    },
+    "libbrotlicommon": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "libbrotlicommon"
+        ],
+        "exit_code": 0,
+        "output": "1.1.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "libbrotlicommon"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlicommon \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "libbrotlicommon"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlicommon \n"
+      }
+    },
+    "libbrotlidec": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "libbrotlidec"
+        ],
+        "exit_code": 0,
+        "output": "1.1.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "libbrotlidec"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlidec \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "libbrotlidec"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlidec -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlicommon \n"
+      }
+    },
+    "libbrotlienc": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "libbrotlienc"
+        ],
+        "exit_code": 0,
+        "output": "1.1.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "libbrotlienc"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlienc \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "libbrotlienc"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlienc -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lbrotlicommon \n"
+      }
+    },
+    "uuid": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "uuid"
+        ],
+        "exit_code": 0,
+        "output": "2.41.5\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "uuid"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/uuid -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -luuid \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "uuid"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include/uuid -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -luuid -lpthread \n"
+      }
+    },
+    "zlib": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "zlib"
+        ],
+        "exit_code": 0,
+        "output": "1.3.1\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "zlib"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lz \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "zlib"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lz \n"
+      }
+    },
+    "xkbcommon": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "xkbcommon"
+        ],
+        "exit_code": 0,
+        "output": "1.7.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "xkbcommon"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxkbcommon \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "xkbcommon"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxkbcommon \n"
+      }
+    },
+    "xkbcommon-x11": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "xkbcommon-x11"
+        ],
+        "exit_code": 0,
+        "output": "1.7.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "xkbcommon-x11"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxkbcommon-x11 -lxkbcommon \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "xkbcommon-x11"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxkbcommon-x11 -lxkbcommon -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxcb -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXau -lxcb-xkb -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxcb -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXau -lXdmcp \n"
+      }
+    },
+    "xcb": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "xcb"
+        ],
+        "exit_code": 0,
+        "output": "1.17.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "xcb"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxcb \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "xcb"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxcb -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXau -lXdmcp \n"
+      }
+    },
+    "xcb-xkb": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "xcb-xkb"
+        ],
+        "exit_code": 0,
+        "output": "1.17.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "xcb-xkb"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxcb-xkb \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "xcb-xkb"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxcb-xkb -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxcb -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXau -lXdmcp \n"
+      }
+    },
+    "xau": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "xau"
+        ],
+        "exit_code": 0,
+        "output": "1.0.11\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "xau"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXau \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "xau"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXau \n"
+      }
+    },
+    "xdmcp": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "xdmcp"
+        ],
+        "exit_code": 0,
+        "output": "1.1.5\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "xdmcp"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXdmcp \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "xdmcp"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXdmcp \n"
+      }
+    },
+    "xproto": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "xproto"
+        ],
+        "exit_code": 0,
+        "output": "7.0.33\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "xproto"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "xproto"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include \n"
+      }
+    },
+    "xkeyboard-config": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "xkeyboard-config"
+        ],
+        "exit_code": 0,
+        "output": "2.42\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "xkeyboard-config"
+        ],
+        "exit_code": 0,
+        "output": "\n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "xkeyboard-config"
+        ],
+        "exit_code": 0,
+        "output": "\n"
+      }
+    },
+    "wayland-client": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "wayland-client"
+        ],
+        "exit_code": 0,
+        "output": "1.23.1\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "wayland-client"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lwayland-client \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "wayland-client"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lwayland-client -lm -pthread -lrt -lffi \n"
+      }
+    },
+    "wayland-cursor": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "wayland-cursor"
+        ],
+        "exit_code": 0,
+        "output": "1.23.1\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "wayland-cursor"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lwayland-cursor \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "wayland-cursor"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lwayland-cursor -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lwayland-client -lm -pthread -lrt -lffi \n"
+      }
+    },
+    "wayland-egl": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "wayland-egl"
+        ],
+        "exit_code": 0,
+        "output": "18.1.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "wayland-egl"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lwayland-egl -lwayland-client \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "wayland-egl"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lwayland-egl -lwayland-client -lm -pthread -lrt -lffi \n"
+      }
+    },
+    "wayland-server": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "wayland-server"
+        ],
+        "exit_code": 0,
+        "output": "1.23.1\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "wayland-server"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lwayland-server \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "wayland-server"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lwayland-server -lm -pthread -lrt -lffi \n"
+      }
+    },
+    "wayland-scanner": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "wayland-scanner"
+        ],
+        "exit_code": 0,
+        "output": "1.23.1\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "wayland-scanner"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "wayland-scanner"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include \n"
+      }
+    },
+    "libffi": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "libffi"
+        ],
+        "exit_code": 0,
+        "output": "3.4.8\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "libffi"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -lffi \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "libffi"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -lffi \n"
+      }
+    },
+    "x11": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "x11"
+        ],
+        "exit_code": 0,
+        "output": "1.8.12\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "x11"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lX11 \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "x11"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lX11 -lpthread -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lxcb -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXau -lXdmcp \n"
+      }
+    },
+    "x11-xcb": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "x11-xcb"
+        ],
+        "exit_code": 0,
+        "output": "1.8.12\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "x11-xcb"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lX11-xcb -lX11 -lxcb \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "x11-xcb"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lX11-xcb -lX11 -lpthread -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXau -lxcb -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lXau -lXdmcp \n"
+      }
+    },
+    "xtrans": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "xtrans"
+        ],
+        "exit_code": 0,
+        "output": "1.4.0\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "xtrans"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -D_DEFAULT_SOURCE -D_BSD_SOURCE -DHAS_FCHOWN -DHAS_STICKY_DIR_BIT \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "xtrans"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -D_DEFAULT_SOURCE -D_BSD_SOURCE -DHAS_FCHOWN -DHAS_STICKY_DIR_BIT \n"
+      }
+    },
+    "vulkan": {
+      "version": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--modversion",
+          "vulkan"
+        ],
+        "exit_code": 0,
+        "output": "1.4.309\n"
+      },
+      "dynamic": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--cflags",
+          "--libs",
+          "vulkan"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lvulkan \n"
+      },
+      "static": {
+        "command": [
+          "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+          "--static",
+          "--cflags",
+          "--libs",
+          "vulkan"
+        ],
+        "exit_code": 0,
+        "output": "-I/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include -L/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu -lvulkan \n"
+      }
+    }
+  },
+  "libraries": {
+    "libasound.so.2": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libasound.so.2"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f24fcc97000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f24fca5b000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f24fc867000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f24fcc99000)\n"
+    },
+    "libudev.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libudev.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f6baca8e000)\n\tlibcap.so.2 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libcap.so.2 (0x00007f6baca35000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6bac81e000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f6baca90000)\n"
+    },
+    "libcap.so.2": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libcap.so.2"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f403047c000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f4030251000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f403047e000)\n"
+    },
+    "libpsx.so.2": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libpsx.so.2"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007fb0c36bf000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fb0c349a000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fb0c36c1000)\n"
+    },
+    "libfontconfig.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libfontconfig.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f068ad87000)\n\tlibfreetype.so.6 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libfreetype.so.6 (0x00007f068ac61000)\n\tlibexpat.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libexpat.so.1 (0x00007f068ac33000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f068aa1c000)\n\tlibz.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f068a9fc000)\n\tlibbz2.so.1.0 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbz2.so.1.0 (0x00007f068a9e7000)\n\tlibpng16.so.16 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libpng16.so.16 (0x00007f068a9ae000)\n\tlibbrotlidec.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1 (0x00007f068a9a0000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f068ad89000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f068a8b0000)\n\tlibbrotlicommon.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1 (0x00007f068a88d000)\n"
+    },
+    "libfreetype.so.6": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libfreetype.so.6"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007fcbb9c6a000)\n\tlibz.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007fcbb9b72000)\n\tlibbz2.so.1.0 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbz2.so.1.0 (0x00007fcbb9b5f000)\n\tlibpng16.so.16 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libpng16.so.16 (0x00007fcbb9b26000)\n\tlibbrotlidec.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1 (0x00007fcbb9b16000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fcbb98ff000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fcbb980f000)\n\tlibbrotlicommon.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1 (0x00007fcbb97ec000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fcbb9c6c000)\n"
+    },
+    "libpng16.so.16": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libpng16.so.16"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f755fb09000)\n\tlibz.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f755faa8000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f755f995000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f755f7a1000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f755fb0b000)\n"
+    },
+    "libexpat.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libexpat.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f8ec0438000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f8ec01eb000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f8ec043a000)\n"
+    },
+    "libbrotlicommon.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f1a38e8d000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f1a38c4b000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f1a38e8f000)\n"
+    },
+    "libbrotlidec.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f1d3a841000)\n\tlibbrotlicommon.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1 (0x00007f1d3a808000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f1d3a5f1000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f1d3a843000)\n"
+    },
+    "libbrotlienc.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbrotlienc.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007ff60b24e000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ff60b08f000)\n\tlibbrotlicommon.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1 (0x00007ff60b06c000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ff60ae78000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007ff60b250000)\n"
+    },
+    "libbz2.so.1.0": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libbz2.so.1.0"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f5f00d25000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f5f00af3000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f5f00d27000)\n"
+    },
+    "libuuid.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libuuid.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007fa3f521d000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fa3f4ff4000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fa3f521f000)\n"
+    },
+    "libz.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libz.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007fa129ebe000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fa129c7f000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fa129ec0000)\n"
+    },
+    "libxkbcommon.so.0": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f71e9ca4000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f71e9a3a000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f71e9ca6000)\n"
+    },
+    "libxkbcommon-x11.so.0": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libxkbcommon-x11.so.0"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007ff142e2a000)\n\tlibxkbcommon.so.0 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0 (0x00007ff142dcc000)\n\tlibxcb.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libxcb.so.1 (0x00007ff142da1000)\n\tlibxcb-xkb.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libxcb-xkb.so.1 (0x00007ff142d82000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ff142b6b000)\n\tlibXau.so.6 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXau.so.6 (0x00007ff142b64000)\n\tlibXdmcp.so.6 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007ff142b5c000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007ff142e2c000)\n"
+    },
+    "libxcb.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libxcb.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f7e5e9c5000)\n\tlibXau.so.6 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXau.so.6 (0x00007f7e5e98d000)\n\tlibXdmcp.so.6 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007f7e5e985000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f7e5e76e000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f7e5e9c7000)\n"
+    },
+    "libxcb-xkb.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libxcb-xkb.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f929260d000)\n\tlibxcb.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libxcb.so.1 (0x00007f92925bb000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f92923a4000)\n\tlibXau.so.6 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXau.so.6 (0x00007f929239f000)\n\tlibXdmcp.so.6 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007f9292397000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f929260f000)\n"
+    },
+    "libXau.so.6": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXau.so.6"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007fdcb937c000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fdcb9158000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fdcb937e000)\n"
+    },
+    "libXdmcp.so.6": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXdmcp.so.6"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007fd71dc02000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fd71d9db000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fd71dc04000)\n"
+    },
+    "libwayland-client.so.0": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libwayland-client.so.0"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f16af4e6000)\n\tlibffi.so.8 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libffi.so.8 (0x00007f16af4be000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f16af2a7000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f16af4e8000)\n"
+    },
+    "libwayland-cursor.so.0": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007fafed939000)\n\tlibwayland-client.so.0 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libwayland-client.so.0 (0x00007fafed914000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fafed6fd000)\n\tlibffi.so.8 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libffi.so.8 (0x00007fafed6f0000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fafed93b000)\n"
+    },
+    "libwayland-egl.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f629269e000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f629247a000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f62926a0000)\n"
+    },
+    "libwayland-server.so.0": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libwayland-server.so.0"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f6bdaa3e000)\n\tlibffi.so.8 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libffi.so.8 (0x00007f6bdaa11000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6bda7fa000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f6bdaa40000)\n"
+    },
+    "libffi.so.8": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libffi.so.8"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f986b09b000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f986ae6f000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f986b09d000)\n"
+    },
+    "libX11-xcb.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tstatically linked\n"
+    },
+    "libX11.so.6": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libX11.so.6"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f54021a3000)\n\tlibxcb.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libxcb.so.1 (0x00007f5402028000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f5401e11000)\n\tlibXau.so.6 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXau.so.6 (0x00007f5401e0c000)\n\tlibXdmcp.so.6 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007f5401e04000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f54021a5000)\n"
+    },
+    "libvulkan.so.1": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libvulkan.so.1"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f881f68e000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f881f3ec000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f881f690000)\n"
+    }
+  },
+  "executables": {
+    "wayland-scanner": {
+      "command": [
+        "ldd",
+        "-r",
+        "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/bin/wayland-scanner"
+      ],
+      "exit_code": 0,
+      "output": "\tlinux-vdso.so.1 (0x00007f3c9e90c000)\n\tlibexpat.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libexpat.so.1 (0x00007f3c9e8c9000)\n\tlibxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x00007f3c9e6ee000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f3c9e4fa000)\n\tlibz.so.1 => /workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f3c9e4da000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f3c9e4a7000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f3c9e3b7000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f3c9e90e000)\n"
+    }
+  },
+  "errors": [],
+  "scanner_metadata": {
+    "command": [
+      "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+      "--variable=wayland_scanner",
+      "wayland-scanner"
+    ],
+    "exit_code": 0,
+    "output": "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/bin/wayland-scanner\n"
+  },
+  "genuine_pkgconfig_unchanged": true,
+  "initial_pkgconfig_unchanged": true,
+  "genuine_pkgconfig_count": 62,
+  "host_glibc": "glibc 2.41",
+  "path_environment": {
+    "PKG_CONFIG": "/workspace/scratch/385da34ebe58/horizon-native-deps/pkg-config",
+    "PKG_CONFIG_PATH": "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu/pkgconfig:/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/pkgconfig:/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/share/pkgconfig",
+    "LIBRARY_PATH": "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu",
+    "C_INCLUDE_PATH": "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/include",
+    "LD_LIBRARY_PATH": "/workspace/scratch/385da34ebe58/horizon-native-deps/root/usr/lib/x86_64-linux-gnu"
+  }
+}

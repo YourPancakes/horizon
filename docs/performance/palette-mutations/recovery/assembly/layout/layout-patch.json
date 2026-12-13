@@ -1,0 +1,6 @@
+{
+  "original_filename": "layout.patch",
+  "original_bytes": 649,
+  "original_sha256": "8e5d62bcc878571ccffefb6d04b3ec856a5a79247dd9963e04f5d3c697fead2f",
+  "content_utf8": "--- before/paletted.rs\n+++ candidate/paletted.rs\n@@ -497,16 +497,18 @@\n         .map(|offset| groups.len() * 4 + offset)\n }\n \n+// Keep the palette, packed words and width in a compact prefix for reads.\n #[derive(Clone, Debug)]\n+#[repr(C)]\n pub struct PalettedContainer {\n+    palette: Palette,\n+    words: Vec<u64>,\n     strategy: Strategy,\n     bits: u8,\n-    palette: Palette,\n-    words: Vec<u64>,\n+    packed_once: Seen,\n     /// Which container this is, and how many writes it has had (see [`Identity`]).\n     identity: Identity,\n     saved_nbt: OnceLock<Saved>,\n-    packed_once: Seen,\n     lookup: PaletteLookup,\n }\n impl PalettedContainer {\n"
+}
