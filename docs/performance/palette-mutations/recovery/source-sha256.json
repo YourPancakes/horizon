@@ -6,7 +6,7 @@
   "crates/horizon-core/src/paletted/index.rs": "6bdd92429ec8a3bf194bbdeeb41c2ea2e1a3cd23cd3dfb5e54aaa49a62d34a6a",
   "crates/horizon-core/src/paletted/mutation_tests.rs": "03a81ea7ea1dff02b276ad0c9a7a052ad36051c3745b49e3a07a3c0dbfc397ec",
   "crates/horizon-core/src/storage.rs": "6ee4b0aee6650fa924db9800991a5f8253325922b671a82aefebdda391a2786e",
-  "crates/horizon-world/src/chunk.rs": "7a2d871425e3b4e161987171f1c4d3a962804f9e98a317ab8064bd9fe0a68fdc",
+  "crates/horizon-world/src/chunk.rs": "3cfb369c09f626e7ed09824e77d6161dae0e3283f329a9f976f3b1674b27ebda",
   "crates/horizon-world/src/chunk/tests.rs": "fac6f9b8f73e61cf3379ef645cdf6490fdc98952287f4f77404cbe5306892b7a",
   "tools/palette_mutation_compare.py": "1f0480d51802f3c02c30be17708c33cfee44bf029052e3e2be3b82a7f4a340d5"
 }

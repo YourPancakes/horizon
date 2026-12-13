@@ -1,0 +1,144 @@
+{
+  "files": [
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/after-fill_run-asm.json",
+      "bytes": 25538,
+      "sha256": "a5906afd47fd98c834dd0c7a360ba351136365eab8798a7aa9050ab8411593d1"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/after-set-asm.json",
+      "bytes": 25715,
+      "sha256": "34aadbc11bc822ad810a2e8e374fc9b3887830524b85253bd696d49b0f7627e8"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/after-set_indexed-asm.json",
+      "bytes": 47675,
+      "sha256": "c68613cd3323af551e701eece2f9cb4ffe41f4fb887f46b68013b9e5c3ef07e6"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/after.json",
+      "bytes": 5443,
+      "sha256": "c15fc7bc480deddfc8b5f27aa97849ba9342985db2b53303671e5f54bad11a1a"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/before-fill_run-asm.json",
+      "bytes": 25111,
+      "sha256": "e5f92974842ce756004a15c4983a0be1393baf7d0b5c4981478ae22b7c3a0527"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/before-set-asm.json",
+      "bytes": 25705,
+      "sha256": "4bb099ef905480fbabf27eac7df7274e96473e12e427e125305083f8a785a279"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/before-set_indexed-asm.json",
+      "bytes": 47664,
+      "sha256": "f747dd399b014716ab5cf1f5721c0705f72dc6fb58e60024e3dfc62d1058d554"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/before.json",
+      "bytes": 1039,
+      "sha256": "fb66a32183c58ae012300e508b55a4af36b607b336940cc5fb25bf545c9b56a1"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/build-result.json",
+      "bytes": 1344,
+      "sha256": "b8add3445c99e6064178686c4e206deb0eccdb6ebbf223adc57d36c9ce49b318"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/build-start.json",
+      "bytes": 1236,
+      "sha256": "724d2120edc8af12064b8586fee8032d7e8c87b7617549fdef9e3ddb1781593b"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/build.log",
+      "bytes": 157,
+      "sha256": "d87d92bc273be8a2131ffba77a0a5c1e39fef69aac1fa6cfc0c654c2e5b41b09"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/edit.json",
+      "bytes": 450,
+      "sha256": "c5fe69dff45a80b6dd8a7f2d3695f7d37ce0ca1d5d0c08f6087097095814d790"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/fill_run-normalized-diff.json",
+      "bytes": 15401,
+      "sha256": "7108db81f5fc43f5630ff4d593bd0551492a435cb87ed1f01122319776a46441"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/findings.md",
+      "bytes": 4943,
+      "sha256": "b4f2ea4d5b758f7d1d0d717dea20905d72e742f4e4292ae6a256a2149f05c5e1"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/freeze.json",
+      "bytes": 1537,
+      "sha256": "d6349f88b39882ca6900583a7706015ee237a91057de03cc0045626c0badf040"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/post-loop-guard-asm.json",
+      "bytes": 2855,
+      "sha256": "f4839aac7931f0033e8635179311831938b12bfcd0e80bd27d6a95e1f975aee8"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/set-normalized-diff.json",
+      "bytes": 161,
+      "sha256": "7431eae29cc9f744f696db5d11f04fac3c5748c9c9709937aff49d2771e5f84c"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/set_indexed-normalized-diff.json",
+      "bytes": 169,
+      "sha256": "af52efef41d5350b9852407a355c4da2972ff4b9f18279f49db6dc9ddb6d5bea"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/live-air-cache/source-diff.json",
+      "bytes": 1987,
+      "sha256": "31d80f2d2f9332d1d5bc4c8f416a775c658b2fe79e6f8ff9379d01de7c3450a1"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/deferred-cache-drivers/audit.json",
+      "bytes": 12040,
+      "sha256": "25e901738429cd1178352cdfa6330938edf80da55349c48fa07f2c5076819e96"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/deferred-cache-drivers/audit.md",
+      "bytes": 8930,
+      "sha256": "98f0f9116d27daf33804829b164d309d9c2ab6b91ec6c35965f20b9cb9ef7df1"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/deferred-cache-drivers/launcher-source.json",
+      "bytes": 8891,
+      "sha256": "c542388e7342c3f227418dc0398ef5f5ca9700990745200a351abab4a56441d8"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/deferred-cache-drivers/palette-fresh-deferred-cache-clear-controls.json",
+      "bytes": 3727,
+      "sha256": "cc9de1134e5fba5e0aec230ce11f8042774c26f1c6cf4b2d2ec6403c73768f46"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/deferred-cache-drivers/palette-fresh-deferred-cache-clear-controls.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/deferred-cache-drivers/palette-fresh-deferred-cache-clear-controls.stdout.log",
+      "bytes": 980,
+      "sha256": "392b91eba48cfd4b7c268131aa39c30750f2d7385f023db0783c9d8e74e27eb1"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/deferred-cache-drivers/palette-fresh-deferred-cache-clear-full.json",
+      "bytes": 3058,
+      "sha256": "3de446f66a7239b57e85c28a4c388ac85c30698e9c01229d6dcf7b9fac5fdf7f"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/deferred-cache-drivers/palette-fresh-deferred-cache-clear-full.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/deferred-cache-drivers/palette-fresh-deferred-cache-clear-full.stdout.log",
+      "bytes": 3229,
+      "sha256": "414c998b4c4ac4740e4a60f2e9593048eba3781ff31db448bb2bbe88460452b8"
+    }
+  ]
+}

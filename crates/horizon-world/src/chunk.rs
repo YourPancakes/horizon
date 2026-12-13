@@ -965,7 +965,7 @@ impl<'r> BlockSection<'r> {
         let fixed = storage.fixed_shift(STRIDE);
         // Live ids are unique. A missing air state uses a sentinel outside
         // every section palette; only an uncached large lookup is outlined.
-        let air_id = if let Some(id) = self.last.id_for(air) {
+        let mut air_id = if let Some(id) = self.last.id_for(air) {
             Some(id)
         } else if self.palette.len() <= 16 {
             id_in::<false>(
@@ -1003,8 +1003,7 @@ impl<'r> BlockSection<'r> {
             .as_mut()
             .expect("the section is not uniform")
             .word_run(head, STRIDE, id);
-        // Counted down rather than iterated over the Y range: the range's own
-        // bookkeeping was a sixth of the loop's instructions.
+        // Count down the remaining cells while walking the column top to bottom.
         let mut left = top - y_start;
         while left > 0 {
             left -= 1;
@@ -1020,12 +1019,16 @@ impl<'r> BlockSection<'r> {
             }
             if old_count == 0 {
                 free.push(old_id);
+                if old_id == air_id {
+                    air_id = u32::MAX;
+                }
             }
         }
         counts[id as usize] += gained;
-        // The loop performs no lookup or slot reuse, and palette values stay
-        // unchanged. Check the one cached slot after all count updates.
-        if let Some(cached_id) = self.last.encoded_id.checked_sub(1)
+        // An air lookup hit caches air, so a still-live air id proves the
+        // cache is valid. A miss or retirement needs the final count check.
+        if air_id == u32::MAX
+            && let Some(cached_id) = self.last.encoded_id.checked_sub(1)
             && self.counts[cached_id as usize] == 0
         {
             self.last

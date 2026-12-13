@@ -1,0 +1,15 @@
+1/14 world/random_writes/2: 1.0861x; slower pairs 1/16; rounds 1697
+2/14 world/random_writes/8: 1.0858x; slower pairs 0/16; rounds 1336
+3/14 world/random_writes/16: 1.1213x; slower pairs 1/16; rounds 1055
+4/14 world/fill/4: 1.0370x; slower pairs 3/16; rounds 218
+5/14 world/fill/8: 1.0800x; slower pairs 1/16; rounds 205
+6/14 world/fill_run/4: 1.0075x; slower pairs 11/16; rounds 359
+7/14 world/fill_run/8: 0.9526x; slower pairs 11/16; rounds 337
+8/14 world/fill_run/16: 0.9963x; slower pairs 9/16; rounds 308
+9/14 world/recycle/4: 1.0539x; slower pairs 1/16; rounds 312500
+10/14 world/collapse_runs/16: 0.9880x; slower pairs 8/16; rounds 576
+11/14 world/collapse_runs/256: 1.0296x; slower pairs 4/16; rounds 516
+12/14 world/read/16: 1.0065x; slower pairs 6/16; rounds 9927
+13/14 world/read/64: 1.0064x; slower pairs 6/16; rounds 7268
+14/14 world/read/256: 0.9983x; slower pairs 9/16; rounds 9810
+Verified 14 cases and 132 hashed artifacts; all retained samples and checks match.
