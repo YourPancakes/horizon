@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-13T12:46:47.720389+00:00",
+  "repo": "/workspace/scratch/385da34ebe58/horizon",
+  "head_at_edit": "4b3aba973bd0a6b5d314fd91c394149d66ad5c11",
+  "source_before_sha256": "6d047f55285d4ad2276e716f59f212bfc5c52f0d007f579b8311149a5f35db82",
+  "source_after_sha256": "b831b12399e19e7418d8eebf2432d8d07f12d1c587cc80f4c7c1b910a5dd45d1",
+  "world_binary_before_sha256": "f8a8bed7eb9f5281c8a9bd0f405f58c284980d3109580581d6a339e2ffa79af2",
+  "world_binary_preserved": "/workspace/scratch/385da34ebe58/world-cache-fields/before-block_section_mutation_bench",
+  "core_binary_before_sha256": "75a7b977520888c4acbb3fb9e8c7335a3ef7546755f907ec52482f4e0cec4dd3",
+  "before_methods": {
+    "set_indexed": {
+      "address": "00000000000b6a80",
+      "size_bytes": 1693
+    },
+    "set": {
+      "address": "00000000000b7af0",
+      "size_bytes": 1486
+    },
+    "fill_run": {
+      "address": "00000000000b8700",
+      "size_bytes": 1465
+    }
+  },
+  "protected_source_files": 9010,
+  "only_intended_change": "LastState packed u64 -> two u32 fields; private API, zero sentinel and exact-match clear unchanged",
+  "direct_tuple_callsite_changes": 0
+}

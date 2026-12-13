@@ -487,27 +487,34 @@ impl ChunkData {
     }
 }
 
-/// One cached live state and palette id. The high half retains every state
-/// bit; the low half holds id + 1, leaving zero for an empty cache. Section
-/// palette ids are at most 4095, so the two fields never overlap.
+/// One cached live state and palette id in two 32-bit fields. The state keeps
+/// every bit; encoded_id holds id + 1, leaving zero for an empty cache. Section
+/// palette ids are at most 4095.
 #[derive(Clone, Copy, PartialEq, Eq)]
-#[repr(transparent)]
-struct LastState(u64);
+struct LastState {
+    state: BlockStateId,
+    encoded_id: u32,
+}
 
 impl LastState {
-    const EMPTY: Self = Self(0);
+    const EMPTY: Self = Self {
+        state: BlockStateId(0),
+        encoded_id: 0,
+    };
 
     #[inline]
     fn new(state: BlockStateId, id: u32) -> Self {
         debug_assert!(id < 4096);
-        Self((u64::from(state.0) << 32) | u64::from(id + 1))
+        Self {
+            state,
+            encoded_id: id + 1,
+        }
     }
 
     #[inline]
     fn id_for(self, state: BlockStateId) -> Option<u32> {
-        let encoded_id = self.0 as u32;
-        if encoded_id != 0 && (self.0 >> 32) as u32 == state.0 {
-            Some(encoded_id - 1)
+        if self.encoded_id != 0 && self.state == state {
+            Some(self.encoded_id - 1)
         } else {
             None
         }

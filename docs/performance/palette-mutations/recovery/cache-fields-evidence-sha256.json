@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/after-fill_run.asm",
+      "bytes": 15342,
+      "sha256": "fdf249bbfce58349c6d7c7966db9f550e9b6b89c329a44ac4b73b399035f5ce2"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/after-set.asm",
+      "bytes": 16285,
+      "sha256": "5eef13953a90f3a4f9539f607b2d319386f031f9a0de3518f00672117b95bb99"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/after-set_indexed.asm",
+      "bytes": 19388,
+      "sha256": "41815679545faa81d83f0dd958787f675630cc11da80b89713b18f841ba2d199"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/assembly-after.json",
+      "bytes": 918,
+      "sha256": "a81aade8c7044e8f6bf02d1c5a88b68743d2262eaef615d0b3413c077e2709ea"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/before-fill_run.asm",
+      "bytes": 15184,
+      "sha256": "a8d353a508d94fdff9d7fc06779f538944520f088129faaaf2fd854591308fef"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/before-set.asm",
+      "bytes": 16620,
+      "sha256": "dabff157bf0bf67b5351dff55cc9f11ef086e97e39bedbdb7c086f366bf707bf"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/before-set_indexed.asm",
+      "bytes": 19115,
+      "sha256": "db899988efed593042bf6c0e95fb4f414a72357fcc3a1ff6112739dab853ddbf"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/build-result.json",
+      "bytes": 1341,
+      "sha256": "cccc8f94347c781a2fe6dd8dc1b3d575576a2f97431935e8b9de6f4d2b8b7aa4"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/build-start.json",
+      "bytes": 1234,
+      "sha256": "5cf4bb56b89459bac0a77022f3522d43372c3a7168eb114d5881a98f5984673e"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/build.log",
+      "bytes": 157,
+      "sha256": "d277db13124d0709f65b8120f0a946885cda7b1e81d355225692eb27be43538f"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/edit.json",
+      "bytes": 1160,
+      "sha256": "c02980f0611a6f8cf487165664e8f5d924f1aed285435dba7805e911fca86eac"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/findings.md",
+      "bytes": 3541,
+      "sha256": "f856febda687fd4339ad3ba62bc6d9c09e546436b6e448424b8c43d53b2d8753"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/layout-smoke-metadata.json",
+      "bytes": 519,
+      "sha256": "362a2d84ab3856e9ebd66affae228d53395619d72c41ad9d14ede793d3af77d0"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/layout-smoke.json",
+      "bytes": 778,
+      "sha256": "4d06604ef1484fe9c0cc68837d2be3b5a733d9d076268f653fceb7f5c6e88330"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/layout-smoke.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/assembly/cache-fields/source-diff.json",
+      "bytes": 1617,
+      "sha256": "0dd52d54daa88f75f770c40f0594fd4fe4b5f28856bd06397ef36a98a5735d55"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/value-layout-drivers/audit.md",
+      "bytes": 9076,
+      "sha256": "50c1bc3bbe99b34089ccd23d05133855202db916ef97803eb154fa2e1570acf8"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/value-layout-drivers/palette-fresh-value-layout-controls-driver.json",
+      "bytes": 4434,
+      "sha256": "b0397c6faea70455d18f47b2893533fdebdc1559c7abb02e1dfa78067a61dbee"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/value-layout-drivers/palette-fresh-value-layout-controls-driver.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/value-layout-drivers/palette-fresh-value-layout-controls-driver.stdout.log",
+      "bytes": 1273,
+      "sha256": "a1f9f27d0ae98c856ae82731caeaa62a2af889c0d8ee4664ca119bf73ab7fb96"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/value-layout-drivers/palette-fresh-value-layout-full-driver.json",
+      "bytes": 3160,
+      "sha256": "02c19c80b11761321c9ccdc86942b2d4762e24333566e3fda2308209d43cbb1b"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/value-layout-drivers/palette-fresh-value-layout-full-driver.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/performance/palette-mutations/recovery/value-layout-drivers/palette-fresh-value-layout-full-driver.stdout.log",
+      "bytes": 6467,
+      "sha256": "74c780208584d0f92e524fc9810cc725a1f8226cd1bf7472afb8d1ef1391712e"
+    }
+  ]
+}

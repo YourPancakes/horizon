@@ -1,0 +1,22 @@
+{
+  "purpose": "One authorized layout smoke only; recorded timing is not performance evidence",
+  "command": [
+    "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/block_section_mutation_bench",
+    "--json",
+    "--repeats",
+    "1",
+    "--rounds",
+    "1",
+    "--case",
+    "read/16"
+  ],
+  "start_utc": "2026-12-13T12:48:48.480238+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-13T12:48:48.486464+00:00",
+  "section_inline_bytes": 176,
+  "repeats": 1,
+  "rounds": 1,
+  "cases": [
+    "read/16"
+  ]
+}

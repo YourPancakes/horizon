@@ -1,0 +1,28 @@
+{
+  "binary": "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/block_section_mutation_bench",
+  "world_binary_after_sha256": "e713c362cd2d0772dfcd47fa86428095d17bbb3a427674e1192f7f36d8e13fe1",
+  "core_binary_after_sha256": "75a7b977520888c4acbb3fb9e8c7335a3ef7546755f907ec52482f4e0cec4dd3",
+  "source_sha256": "b831b12399e19e7418d8eebf2432d8d07f12d1c587cc80f4c7c1b910a5dd45d1",
+  "protected_source_files": 9010,
+  "changed_source_files": [
+    "crates/horizon-world/src/chunk.rs"
+  ],
+  "remaining_write_resolved_symbols": [],
+  "methods": {
+    "set_indexed": {
+      "address": "00000000000b6a80",
+      "size_bytes": 1685,
+      "write_resolved_calls": 0
+    },
+    "set": {
+      "address": "00000000000b7af0",
+      "size_bytes": 1496,
+      "write_resolved_calls": 0
+    },
+    "fill_run": {
+      "address": "00000000000b8700",
+      "size_bytes": 1473,
+      "write_resolved_calls": 0
+    }
+  }
+}

@@ -1,0 +1,18 @@
+1/17 core/random_writes/dense/1: 1.4628x; slower pairs 0/16; rounds 6410
+2/17 core/random_writes/dense/4: 1.1867x; slower pairs 0/16; rounds 1647
+3/17 core/random_writes/dense/16: 1.1152x; slower pairs 1/16; rounds 1031
+4/17 core/clone_warm/dense/16: 0.9986x; slower pairs 7/16; rounds 7236
+5/17 core/clone_warm_and_edit/dense/16: 1.0366x; slower pairs 0/16; rounds 8623
+6/17 core/read/dense/16: 1.0540x; slower pairs 1/16; rounds 4728
+7/17 core/clone_warm/dense/64: 1.0546x; slower pairs 3/16; rounds 7133
+8/17 core/clone_warm_and_edit/dense/64: 1.0151x; slower pairs 5/16; rounds 7072
+9/17 core/read/dense/64: 1.0037x; slower pairs 8/16; rounds 4988
+10/17 core/clone_warm/dense/256: 1.0220x; slower pairs 9/16; rounds 6103
+11/17 core/clone_warm_and_edit/dense/256: 1.4489x; slower pairs 0/16; rounds 5524
+12/17 core/read/dense/256: 1.0419x; slower pairs 4/16; rounds 4724
+13/17 world/random_writes/16: 1.1186x; slower pairs 1/16; rounds 1044
+14/17 world/fill/4: 1.0178x; slower pairs 6/16; rounds 224
+15/17 world/fill/8: 1.0219x; slower pairs 5/16; rounds 196
+16/17 world/fill_run/4: 1.0286x; slower pairs 6/16; rounds 372
+17/17 world/recycle/4: 0.9922x; slower pairs 8/16; rounds 263158
+Verified 17 cases and 161 hashed artifacts; all retained samples and checks match.
