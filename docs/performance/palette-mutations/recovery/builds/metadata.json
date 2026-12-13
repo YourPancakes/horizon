@@ -1,0 +1,58 @@
+{
+  "candidate_commit": "571ae76b2d93ee1f04038ae10491797f4b517b03",
+  "baseline_commit": "e25c1ce0419077fbf96cf33d0b7d2299fbb455d4",
+  "records": [
+    {
+      "revision": "baseline",
+      "cwd": "/workspace/scratch/385da34ebe58/horizon-baseline-perf",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--profile",
+        "fast",
+        "-j2",
+        "-p",
+        "horizon-core",
+        "--example",
+        "paletted_mutation_bench",
+        "-p",
+        "horizon-world",
+        "--example",
+        "block_section_mutation_bench"
+      ],
+      "exit_code": 0,
+      "cargo_reported_seconds": 148,
+      "log": "baseline.log",
+      "log_sha256": "cc77c7ba5033f91f0e6d6282201b5362a9951e87395b21f417ba5e323f7885fd",
+      "environment_script": "/workspace/scratch/385da34ebe58/horizon-build-env.sh",
+      "CARGO_BUILD_JOBS": "2"
+    },
+    {
+      "revision": "candidate",
+      "cwd": "/workspace/scratch/385da34ebe58/horizon",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--profile",
+        "fast",
+        "-j2",
+        "-p",
+        "horizon-core",
+        "--example",
+        "paletted_mutation_bench",
+        "-p",
+        "horizon-world",
+        "--example",
+        "block_section_mutation_bench"
+      ],
+      "exit_code": 0,
+      "cargo_reported_seconds": 154,
+      "log": "candidate.log",
+      "log_sha256": "379c5b1fcfd364aab85d0b47c606a909c00079e5da8d01d9cd28ecd6d1ff127c",
+      "environment_script": "/workspace/scratch/385da34ebe58/horizon-build-env.sh",
+      "CARGO_BUILD_JOBS": "2"
+    }
+  ]
+}

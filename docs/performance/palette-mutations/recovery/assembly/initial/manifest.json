@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "binary": "/workspace/scratch/385da34ebe58/horizon-baseline-perf/target/fast/examples/block_section_mutation_bench",
+    "sha256": "a5ca58f548ab55ddc6fa3d1aac43efcdaf0d93875931ce6ae84532aa7b5a6b9e",
+    "symbols": [
+      {
+        "address": "00000000000a1630",
+        "size": "0000000000000ee4",
+        "size_bytes": 3812,
+        "kind": "T",
+        "name": "<horizon_world::chunk::BlockSection>::set"
+      }
+    ]
+  },
+  "candidate": {
+    "binary": "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/block_section_mutation_bench",
+    "sha256": "1958f6aad68ae25b62ec408352dd84ada7e7391008bea667363700f8302175b7",
+    "symbols": [
+      {
+        "address": "00000000000a7510",
+        "size": "0000000000000195",
+        "size_bytes": 405,
+        "kind": "t",
+        "name": "<horizon_world::chunk::BlockSection>::indexed_id"
+      },
+      {
+        "address": "00000000000a76b0",
+        "size": "00000000000005e8",
+        "size_bytes": 1512,
+        "kind": "t",
+        "name": "<horizon_world::chunk::BlockSection>::set_indexed"
+      },
+      {
+        "address": "00000000000a7ca0",
+        "size": "000000000000058a",
+        "size_bytes": 1418,
+        "kind": "t",
+        "name": "<horizon_world::chunk::BlockSection>::append_state"
+      },
+      {
+        "address": "00000000000a8230",
+        "size": "0000000000000436",
+        "size_bytes": 1078,
+        "kind": "t",
+        "name": "<horizon_world::chunk::BlockSection>::grow_uniform"
+      },
+      {
+        "address": "00000000000a8670",
+        "size": "0000000000000114",
+        "size_bytes": 276,
+        "kind": "t",
+        "name": "<horizon_world::chunk::BlockSection>::write_resolved"
+      },
+      {
+        "address": "00000000000a8790",
+        "size": "0000000000000400",
+        "size_bytes": 1024,
+        "kind": "T",
+        "name": "<horizon_world::chunk::BlockSection>::set"
+      },
+      {
+        "address": "00000000000a9070",
+        "size": "000000000000015e",
+        "size_bytes": 350,
+        "kind": "t",
+        "name": "<horizon_world::chunk::BlockSection>::collapse"
+      }
+    ]
+  }
+}

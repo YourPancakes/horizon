@@ -865,7 +865,7 @@ impl<'r> BlockSection<'r> {
         Ok(id)
     }
 
-    #[inline]
+    #[inline(always)]
     fn write_resolved(&mut self, slot: Slot, old_id: u32, id: u32, state: BlockStateId) {
         self.storage.as_mut().unwrap().write_at(slot, id);
         let old_count = self.counts[old_id as usize] - 1;

@@ -1,0 +1,9 @@
+{
+  "created_utc": "2026-12-13T11:54:59.111068+00:00",
+  "repo": "/workspace/scratch/385da34ebe58/horizon",
+  "head_at_edit": "571ae76b2d93ee1f04038ae10491797f4b517b03",
+  "source_before_sha256": "4214dfe48c1bc239c6ac6f3596267cac9ed4721b23a3aae3beec13ae56bef93e",
+  "source_after_sha256": "66ac319ea8392041f975daec989f1c16c769c4365a88bbd07b565edaadc3597c",
+  "only_intended_source_change": "write_resolved #[inline] -> #[inline(always)]",
+  "protected_source_files": 9010
+}
