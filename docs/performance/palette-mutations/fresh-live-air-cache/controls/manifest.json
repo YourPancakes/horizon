@@ -1,0 +1,1 @@
+{"schema":"horizon-palette-comparison-v2","status":"complete","pages":[{"path":"manifest-files-000.json","bytes":17337,"sha256":"6babb528bf14b13267a20c1da6507a611543da81ac1c08a09c8340b3f32dafda"}],"note":"The root manifest hashes its pages; each page hashes every listed artifact."}

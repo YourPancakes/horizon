@@ -1,0 +1,38 @@
+{
+  "audit.md": {
+    "bytes": 8721,
+    "sha256": "5c084cff75b345564716b417df58fb3f79e2b33dfe1045899300dc51f84d5801"
+  },
+  "audit.json": {
+    "bytes": 23145,
+    "sha256": "b8da922d45b3455db3763d74a2582e848c1584f5a7ebce71d0d172b8e161195a"
+  },
+  "run_palette_live_air_cache_batch.py": {
+    "bytes": 8278,
+    "sha256": "2d5c47f0338759dc48c3b66cc4dda76451cca50587af3c1e898c6c0b5e495cba"
+  },
+  "full.json": {
+    "bytes": 3041,
+    "sha256": "67e128ceaf3eda8d52a3c5f499c096f0f34728371cc5fb71022b73f463046923"
+  },
+  "full.stdout.log": {
+    "bytes": 3230,
+    "sha256": "2289597d86b92d81ab8294e9482ab01d7e8ef354e6369b10d834ee233f76198e"
+  },
+  "full.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controls.json": {
+    "bytes": 3710,
+    "sha256": "42f63503e04b0b796fd58172f2d190b5f93091b124141af8ef9ce108a2f2d1df"
+  },
+  "controls.stdout.log": {
+    "bytes": 981,
+    "sha256": "e289484092257497f0ca04f504c3eca430d330545bbda523c1602596d5c40166"
+  },
+  "controls.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

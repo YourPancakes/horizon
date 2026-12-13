@@ -1,0 +1,19 @@
+{
+  "fixed_loop_address_range": [
+    "0xaa727",
+    "0xaa81c (exclusive)"
+  ],
+  "loop_setcc_instructions": [],
+  "loop_air_id_stack_accesses": [],
+  "loop_head_air_counter_updates": [],
+  "gained_register": "r11d",
+  "outside_loop_air_count_load": "0xaa85c",
+  "outside_loop_subtraction": "0xaa860",
+  "target_air_comparison": "0xaa866",
+  "guarded_delta_selection": "0xaa86b: cmovne r8d,r10d after r8d is zeroed",
+  "air_count_added_to_head": "0xaa872",
+  "zero_final_air_guard": "0xaa875-0xaa878",
+  "source_subtraction_guard": "if id != air_id",
+  "optimized_subtraction_note": "The fast build speculates subtraction, then selects a zero contribution for an air target; source-level checked subtraction remains conditional.",
+  "remaining_loop_stack_traffic": "Mask spill/reload at aa768/aa785 and packed-word mask/shift/value and stride reads remain."
+}

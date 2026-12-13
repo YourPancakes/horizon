@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-13T13:28:40.996125+00:00",
+  "head_before": "1a6c0f341fb37a9a74c079213c624786454fb37e",
+  "world_binary_before_sha256": "b8ae7917eacd2ae1bd7b03b7cdc38d73d3ce7bd398417a94142a0df9f1469268",
+  "core_binary_sha256": "75a7b977520888c4acbb3fb9e8c7335a3ef7546755f907ec52482f4e0cec4dd3",
+  "source_before_sha256": "3cfb369c09f626e7ed09824e77d6161dae0e3283f329a9f976f3b1674b27ebda",
+  "tests_sha256": "fac6f9b8f73e61cf3379ef645cdf6490fdc98952287f4f77404cbe5306892b7a",
+  "protected_source_files": 9010,
+  "methods": {
+    "set": {
+      "address": "00000000000b30f0",
+      "size_bytes": 1496,
+      "symbol": "<horizon_world::chunk::BlockSection>::set"
+    },
+    "set_indexed": {
+      "address": "00000000000b1c10",
+      "size_bytes": 2821,
+      "symbol": "<horizon_world::chunk::BlockSection>::set_indexed"
+    },
+    "fill_run": {
+      "address": "00000000000b3d00",
+      "size_bytes": 1523,
+      "symbol": "<horizon_world::chunk::BlockSection>::fill_run"
+    }
+  },
+  "remaining_write_resolved_symbols": []
+}

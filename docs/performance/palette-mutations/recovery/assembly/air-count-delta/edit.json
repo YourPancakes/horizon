@@ -1,0 +1,11 @@
+{
+  "source_sha256": "d966034c9250a5f1bf471a55a7d56ce1f5d6ea55d722f1ddfd536c724c4bc4fe",
+  "tests_sha256": "fac6f9b8f73e61cf3379ef645cdf6490fdc98952287f4f77404cbe5306892b7a",
+  "changed_source_files": [
+    "crates/horizon-world/src/chunk.rs"
+  ],
+  "protected_source_files": 9010,
+  "matches_reviewed_proposal_plus_authorized_comment": true,
+  "formatted_with": "rustfmt --edition 2024 --config skip_children=true crates/horizon-world/src/chunk.rs",
+  "source_frozen_utc": "2026-12-13T13:28:57.053799+00:00"
+}

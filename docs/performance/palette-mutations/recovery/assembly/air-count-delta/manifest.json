@@ -1,0 +1,92 @@
+{
+  "description": "Selected published assembly, source-diff, build and freeze evidence for the count-difference candidate. Entries are relative to this directory; the manifest excludes itself.",
+  "world_source_sha256": "d966034c9250a5f1bf471a55a7d56ce1f5d6ea55d722f1ddfd536c724c4bc4fe",
+  "world_executable_sha256": "2ede84473782002c3b1dcbf95464e657634192b9206a7f8653381ea6bab91e18",
+  "file_count_excluding_manifest": 21,
+  "files": {
+    "after-fill_run-asm.json": {
+      "bytes": 26487,
+      "sha256": "08463510e8f3a3fa64c1c18fefea98c72e2d20aab4f829dbcae7798958ec17e4"
+    },
+    "after-set-asm.json": {
+      "bytes": 25702,
+      "sha256": "1c070076eecc52ac151cce27cd89a0976cf4ed5a4b9818efe57f85bb2ee1716a"
+    },
+    "after-set_indexed-asm.json": {
+      "bytes": 47659,
+      "sha256": "bd45f6468f82585569ec71f71d9575839f60178efdfd5586530ae6a4181910ea"
+    },
+    "after.json": {
+      "bytes": 5581,
+      "sha256": "c02cf667b979541d323371e2cd08c1a110506d6188fe4ab5e2f1467e1986cb8a"
+    },
+    "assembly-proof.json": {
+      "bytes": 860,
+      "sha256": "0880ebd17e40813aaddfe013cbd30c025335913bc30521c38468f1ebf6f4e6b2"
+    },
+    "before-fill_run-asm.json": {
+      "bytes": 25539,
+      "sha256": "00cfe443b0cb5252a7a9cdaf0500286a06e0a7cd33b667db385bd25dd84882de"
+    },
+    "before-set-asm.json": {
+      "bytes": 25716,
+      "sha256": "77fabf230d5599121cd46dc0fc4c9c0e72bb0bb6645667ae066f1dc351aa6185"
+    },
+    "before-set_indexed-asm.json": {
+      "bytes": 47676,
+      "sha256": "f7aedba2ac6464b77bbfa73c31fc68cc732f8fec17d34a31382beee889a63665"
+    },
+    "before.json": {
+      "bytes": 1039,
+      "sha256": "2774783c2872b2e36e307ab5007fc270f8389a4f644ca5e1eb5c692daedd254e"
+    },
+    "build-result.json": {
+      "bytes": 1344,
+      "sha256": "c0f6badb67c05c1a51f3fafed528b22997b47210c53566117c16f4e0638f34ec"
+    },
+    "build-start.json": {
+      "bytes": 1237,
+      "sha256": "1f1a83709cc930a11f45da1a6bf03f6d4b6a842d6642d3b20f152e0d849b6f6d"
+    },
+    "build.log": {
+      "bytes": 157,
+      "sha256": "fe2d6e0fcb3a5470ce403ac5161040f02500441e91e90b8ca62f47287938608b"
+    },
+    "count-delta-after-asm.json": {
+      "bytes": 3441,
+      "sha256": "92f0bb88accb6f7030648db74a4132b5d20167356183b56198849073cac0814e"
+    },
+    "edit.json": {
+      "bytes": 511,
+      "sha256": "c29e579e30d09a37e728a186657a550fff34381b96e2da39812c8a3ce8bf3312"
+    },
+    "fill_run-normalized-diff.json": {
+      "bytes": 15990,
+      "sha256": "766d6e26379f33539573bcebe24c36aabf01ba3b97f744bbb53eb1fef0fa60ef"
+    },
+    "findings.md": {
+      "bytes": 5437,
+      "sha256": "ffa49c37007b7a59c77a084a6e871b6670d9ed047b973f538b3c793a2009a72b"
+    },
+    "fixed-loop-after-asm.json": {
+      "bytes": 4045,
+      "sha256": "77496b44d50a05f6be0f21f28505efd1e6aee7ce2ba1bc9866bd3bf01ebfd437"
+    },
+    "freeze.json": {
+      "bytes": 1536,
+      "sha256": "f03893e33469625ccc679a260c5b2502e5ebfcffd16715a331bdff27621e5cd1"
+    },
+    "set-normalized-diff.json": {
+      "bytes": 161,
+      "sha256": "7431eae29cc9f744f696db5d11f04fac3c5748c9c9709937aff49d2771e5f84c"
+    },
+    "set_indexed-normalized-diff.json": {
+      "bytes": 169,
+      "sha256": "af52efef41d5350b9852407a355c4da2972ff4b9f18279f49db6dc9ddb6d5bea"
+    },
+    "source-diff.json": {
+      "bytes": 2230,
+      "sha256": "24ac546c20262daae9ff1e0d4d21dbbfff9cd5c3eab463bcd4e6841611c64c40"
+    }
+  }
+}
