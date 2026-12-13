@@ -9,8 +9,9 @@ The follow-up is being validated on reconstructed source after an earlier execut
 - Small world lookup compares the value before checking its count; emitted code skips the count probe on nonmatches.
 - Core read fields occupy offsets 0–50 in an explicit private-field layout. The measured container size stays 96 bytes; `get` retains the same instruction count. Eight-byte alignment does not guarantee a single cache line.
 - The last-state cache now uses two 32-bit fields instead of a packed word. Direct loads and stores remove packing shifts while retaining the eight-byte cache and 176-byte world section.
+- Fixed-width column fills invalidate a retired cached state once after updating all counts. Palette values and slot identities do not change within that loop. A directed test checks retirement after an unchanged head, followed by reintroduction and free-slot reuse.
 
-Both optimized examples build. [Value-first code generation](recovery/assembly/value-first/findings.md), [core layout](recovery/assembly/layout/findings.md), [cache field evidence](recovery/assembly/cache-fields/findings.md), exact source hashes and build logs are retained. The cache-only change still needs its 49 world cases and ten predefined long controls; functional validation is pending. The core source and executable remain identical to the completed `4b3aba9` comparisons.
+Both optimized examples build. [Value-first code generation](recovery/assembly/value-first/findings.md), [core layout](recovery/assembly/layout/findings.md), [cache fields](recovery/assembly/cache-fields/findings.md), and [deferred cleanup evidence](recovery/assembly/deferred-cache-clear/findings.md) retain exact hashes and build logs. Cleanup leaves the ordinary loop's air flag in a register; the compiler also expanded the indexed helper. The complete 49-case world comparison and fourteen predefined long controls are pending, as is functional validation. The core source and executable remain identical to the completed `4b3aba9` comparisons.
 
 ## Preserved comparisons
 
@@ -22,7 +23,9 @@ Both optimized examples build. [Value-first code generation](recovery/assembly/v
 | Same executable on both labels | [Baseline A/A](fresh-inline-residual/baseline-aa/summary.md), [candidate A/A](fresh-inline-residual/candidate-aa/summary.md) | Variation is retained; different environment hashes prevent a clean explanation of the comparison's fill-run/4 bands. |
 | `4b3aba9` | [Value/layout 95 cases](fresh-value-layout/full/summary.md) | 90 lower and 5 higher medians; random/2 remains an adverse world result. |
 | `4b3aba9` | [Seventeen long controls](fresh-value-layout/controls/summary.md) | 15 lower and 2 higher medians; clone-only/16 +0.139% and recycle/4 +0.786% have mixed paired directions. |
+| `9483ad9` | [Cache-field 49 cases](fresh-cache-fields/full/summary.md) | 41 lower and 8 higher medians; run fills and run clears remained adverse. |
+| `9483ad9` | [Ten long controls](fresh-cache-fields/controls/summary.md) | 8 lower and 2 higher medians; fill-run/4 +3.113% was slower in 14/16 pairs. |
 
-The last two comparisons shared one captured environment. Their [independent audit](recovery/value-layout-drivers/audit.md) retains every adverse observation, verifies 8,040 timed samples, and explains why longer controls do not erase earlier losses. The next two world-only comparisons will also share one environment; unchanged core cases will not be timed again.
+Each full/control batch pair shared one captured environment. The [value/layout audit](recovery/value-layout-drivers/audit.md) verifies 8,040 timed samples; the [cache-field audit](recovery/cache-fields-drivers/audit.md) verifies 4,344. Both retain every adverse observation: longer controls do not erase earlier losses. The next world-only pair will also share one environment; unchanged core cases will not be timed again.
 
 All samples, process outputs, paired directions, memory observations, content checks and fingerprints remain in their archives. These are component workloads; whole-game FPS and tick-time changes are not measured.

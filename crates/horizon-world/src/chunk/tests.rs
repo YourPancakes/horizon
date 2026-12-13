@@ -777,6 +777,38 @@ fn large_section_recycling_and_compaction_preserve_cells_and_saved_data() {
 }
 
 #[test]
+fn fixed_fill_clears_a_retired_cache_after_a_noop_head() {
+    let registry = benchmark_registry(4);
+    let zero = BlockStateId(0);
+    let mut section = BlockSection::uniform(zero, &registry).unwrap();
+    assert_eq!(section.set(7 * 256, BlockStateId(1)).unwrap(), zero);
+    assert_eq!(section.set(6 * 256, BlockStateId(2)).unwrap(), zero);
+
+    // The head already holds 1, while the last write cached the sole 2. Air 3
+    // is absent, so the lookup leaves 2 cached until this fill retires it.
+    assert_eq!(
+        section
+            .fill_run(0, 0, 0, 8, BlockStateId(1), BlockStateId(3))
+            .unwrap(),
+        0
+    );
+    // Reintroducing 2 must consume its free slot. Otherwise inserting 3 would
+    // reuse that still-free slot and silently overwrite the block holding 2.
+    assert_eq!(section.set(1, BlockStateId(2)).unwrap(), zero);
+    assert_eq!(section.set(2, BlockStateId(3)).unwrap(), zero);
+
+    let mut expected = [zero; 4096];
+    for y in 0..8 {
+        expected[y * 256] = BlockStateId(1);
+    }
+    expected[1] = BlockStateId(2);
+    expected[2] = BlockStateId(3);
+    for (index, state) in expected.into_iter().enumerate() {
+        assert_eq!(section.get(index).unwrap(), state, "block {index}");
+    }
+}
+
+#[test]
 fn vertical_fills_retire_and_reuse_indexed_states() {
     let registry = benchmark_registry(1024);
     let air = BlockStateId(0);

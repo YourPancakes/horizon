@@ -1,0 +1,33 @@
+{
+  "benchmark": "block_section_mutation_bench",
+  "entries": 4096,
+  "modes": [
+    {
+      "case": "read/16",
+      "distinct_values": 16,
+      "heap_bytes": {
+        "palette_after": 96,
+        "palette_before": 96,
+        "storage_after": 2048,
+        "storage_before": 2048
+      },
+      "independent_clear_expectation": null,
+      "nbt_digest": "a53a967b19ac1a2d",
+      "ns_per_operation": {
+        "mad": 0.0,
+        "mad_over_median": 0.0,
+        "median": 1.244384765625,
+        "samples": [
+          1.244384765625
+        ]
+      },
+      "operation": "get",
+      "operations_per_sample": 4096,
+      "returned_sum": "00000000000079af",
+      "values_digest": "fdeeff9b9ee8f825"
+    }
+  ],
+  "repeats": 1,
+  "rounds": 1,
+  "section_inline_bytes": 176
+}

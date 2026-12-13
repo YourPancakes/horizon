@@ -1,0 +1,6 @@
+{
+  "original_name": "source.diff",
+  "bytes": 1089,
+  "sha256": "6dfee7262c21a5f703b3ef4cbbea984d1e67defad861ab65ed08bc1360921779",
+  "content_utf8": "--- before/chunk.rs\n+++ after/chunk.rs\n@@ -996,8 +996,6 @@\n         }\n         let counts = &mut self.counts;\n         let free = &mut self.free;\n-        let last = &mut self.last;\n-        let palette = &self.palette;\n         // `counts[id]` is read nowhere in the loop, so its shares are added up.\n         let mut gained = 0u16;\n         let mut run = self\n@@ -1022,10 +1020,17 @@\n             }\n             if old_count == 0 {\n                 free.push(old_id);\n-                last.clear_if(palette[old_id as usize], old_id);\n             }\n         }\n         counts[id as usize] += gained;\n+        // The loop performs no lookup or slot reuse, and palette values stay\n+        // unchanged. Check the one cached slot after all count updates.\n+        if let Some(cached_id) = self.last.encoded_id.checked_sub(1)\n+            && self.counts[cached_id as usize] == 0\n+        {\n+            self.last\n+                .clear_if(self.palette[cached_id as usize], cached_id);\n+        }\n         if self.counts[id as usize] == 4096 {\n             self.collapse(state);\n         }\n"
+}

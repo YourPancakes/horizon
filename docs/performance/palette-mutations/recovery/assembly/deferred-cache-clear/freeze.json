@@ -1,0 +1,40 @@
+{
+  "frozen_utc": "2026-12-13T13:02:24.141416+00:00",
+  "files": {
+    "world_binary": {
+      "path": "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/block_section_mutation_bench",
+      "sha256": "19a349dfc102aee8ca1b4ebce4f2fa79d248b348e362be705582126c36957843"
+    },
+    "core_binary": {
+      "path": "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/paletted_mutation_bench",
+      "sha256": "75a7b977520888c4acbb3fb9e8c7335a3ef7546755f907ec52482f4e0cec4dd3"
+    },
+    "chunk_source": {
+      "path": "/workspace/scratch/385da34ebe58/horizon/crates/horizon-world/src/chunk.rs",
+      "sha256": "7a2d871425e3b4e161987171f1c4d3a962804f9e98a317ab8064bd9fe0a68fdc"
+    },
+    "chunk_tests": {
+      "path": "/workspace/scratch/385da34ebe58/horizon/crates/horizon-world/src/chunk/tests.rs",
+      "sha256": "fac6f9b8f73e61cf3379ef645cdf6490fdc98952287f4f77404cbe5306892b7a"
+    },
+    "preserved_world_binary": {
+      "path": "/workspace/scratch/385da34ebe58/world-deferred-cache-clear/before-block_section_mutation_bench",
+      "sha256": "e713c362cd2d0772dfcd47fa86428095d17bbb3a427674e1192f7f36d8e13fe1"
+    }
+  },
+  "harness_and_runner_verified_unchanged": {
+    "crates/horizon-assets/examples/support/mod.rs": "a4eb9eb3aa3a4d1e6b5ae462140c7980678500ea1a79eec4a05d8018355925af",
+    "crates/horizon-core/examples/paletted_mutation_bench.rs": "1e9f2bd4549c6f966f73352459c5c64d4e2e9f357197b34f5f8bf650000726d2",
+    "crates/horizon-world/examples/block_section_mutation_bench.rs": "d26a74e2c89f5a38700441f551d91a6b533d99609fe81fdf87c25f7d5fa403ed",
+    "crates/horizon-world/examples/support/bench_support.rs": "c28266313ff32c607f6da12453b3bf92ede4adb232771b7f6293a33b09d8b410",
+    "crates/horizon-world/examples/support/palette_workload.rs": "5f5e9dbf8dbb22d4c4eb0d6a47ce28db1cebe9f3de79eaab754b7e26bdc4fba7",
+    "crates/horizon-world/examples/support/tag_fixture.rs": "8924a8974c71e1bcb6b539657b4fed205c506fae220ed0691d28fc2b29c7e540",
+    "tools/palette_mutation_compare.py": "1f0480d51802f3c02c30be17708c33cfee44bf029052e3e2be3b82a7f4a340d5"
+  },
+  "section_inline_bytes": 176,
+  "build_exit_code": 0,
+  "build_elapsed_seconds": 73.00135934700029,
+  "test_execution": "Not run: final gate is owned by root.",
+  "performance_measurement": "Not run: one minimal layout smoke only; its timing is not performance evidence.",
+  "further_writes_planned": false
+}

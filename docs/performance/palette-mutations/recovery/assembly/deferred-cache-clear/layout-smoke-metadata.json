@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/workspace/scratch/385da34ebe58/horizon/target/fast/examples/block_section_mutation_bench",
+    "--json",
+    "--repeats",
+    "1",
+    "--rounds",
+    "1",
+    "--case",
+    "read/16"
+  ],
+  "cwd": "/workspace/scratch/385da34ebe58/horizon",
+  "purpose": "One authorized minimal layout smoke. Timing fields are not performance evidence.",
+  "start_utc": "2026-12-13T13:01:50.943059+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-13T13:01:50.948868+00:00",
+  "elapsed_seconds": 0.005804118000014569,
+  "stdout_sha256": "a63ed6e4be1af7bda84c5b6b89c2942acf44a266b8ff1d1d21e19ea83424a982"
+}

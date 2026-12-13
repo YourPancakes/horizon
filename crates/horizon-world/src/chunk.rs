@@ -996,8 +996,6 @@ impl<'r> BlockSection<'r> {
         }
         let counts = &mut self.counts;
         let free = &mut self.free;
-        let last = &mut self.last;
-        let palette = &self.palette;
         // `counts[id]` is read nowhere in the loop, so its shares are added up.
         let mut gained = 0u16;
         let mut run = self
@@ -1022,10 +1020,17 @@ impl<'r> BlockSection<'r> {
             }
             if old_count == 0 {
                 free.push(old_id);
-                last.clear_if(palette[old_id as usize], old_id);
             }
         }
         counts[id as usize] += gained;
+        // The loop performs no lookup or slot reuse, and palette values stay
+        // unchanged. Check the one cached slot after all count updates.
+        if let Some(cached_id) = self.last.encoded_id.checked_sub(1)
+            && self.counts[cached_id as usize] == 0
+        {
+            self.last
+                .clear_if(self.palette[cached_id as usize], cached_id);
+        }
         if self.counts[id as usize] == 4096 {
             self.collapse(state);
         }

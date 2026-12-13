@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-12-13T12:58:30.072635+00:00",
+  "repo": "/workspace/scratch/385da34ebe58/horizon",
+  "head_at_edit": "9483ad90b70d45dba103f9bb82a6271d19b9743b",
+  "world_binary_before_sha256": "e713c362cd2d0772dfcd47fa86428095d17bbb3a427674e1192f7f36d8e13fe1",
+  "world_binary_preserved": "/workspace/scratch/385da34ebe58/world-deferred-cache-clear/before-block_section_mutation_bench",
+  "core_binary_before_sha256": "75a7b977520888c4acbb3fb9e8c7335a3ef7546755f907ec52482f4e0cec4dd3",
+  "source_before_sha256": "b831b12399e19e7418d8eebf2432d8d07f12d1c587cc80f4c7c1b910a5dd45d1",
+  "test_before_sha256": "91ed4bff2ba0d7fcf1afa20b8d4b6b793a3c7c7205bd309aca22f05e7b8f117f",
+  "before_methods": {
+    "set_indexed": {
+      "address": "00000000000b6a80",
+      "size_bytes": 1685
+    },
+    "set": {
+      "address": "00000000000b7af0",
+      "size_bytes": 1496
+    },
+    "fill_run": {
+      "address": "00000000000b8700",
+      "size_bytes": 1473
+    }
+  },
+  "protected_source_files": 9010,
+  "intended_changes": [
+    "Move fixed-fill cache invalidation after count updates, before collapse",
+    "Add one literal-expectation regression test for a no-op head and absent air retiring a cached state"
+  ],
+  "source_after_sha256": "7a2d871425e3b4e161987171f1c4d3a962804f9e98a317ab8064bd9fe0a68fdc",
+  "test_after_sha256": "fac6f9b8f73e61cf3379ef645cdf6490fdc98952287f4f77404cbe5306892b7a"
+}

@@ -1,0 +1,11 @@
+1/10 world/random_writes/2: 1.0853x; slower pairs 0/16; rounds 1457
+2/10 world/random_writes/8: 1.0845x; slower pairs 0/16; rounds 1273
+3/10 world/random_writes/16: 1.1222x; slower pairs 0/16; rounds 1017
+4/10 world/fill/4: 1.0589x; slower pairs 2/16; rounds 231
+5/10 world/fill/8: 1.0767x; slower pairs 1/16; rounds 193
+6/10 world/fill_run/4: 0.9698x; slower pairs 14/16; rounds 353
+7/10 world/recycle/4: 1.0392x; slower pairs 3/16; rounds 312500
+8/10 world/read/16: 1.0043x; slower pairs 7/16; rounds 9866
+9/10 world/read/64: 1.0109x; slower pairs 6/16; rounds 7279
+10/10 world/read/256: 0.9820x; slower pairs 10/16; rounds 9828
+Verified 10 cases and 96 hashed artifacts; all retained samples and checks match.
