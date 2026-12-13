@@ -8,6 +8,9 @@
 //! in index order, and the value that did not fit is added last. Palettes
 //! never shrink while resident; `pack` writes the canonical saved form.
 
+mod index;
+pub use index::PaletteIndex;
+
 use crate::nbt::Tag;
 use crate::storage::{locate, mask};
 use std::sync::{
@@ -420,6 +423,48 @@ impl Clone for Seen {
     }
 }
 
+/// A thin optional pointer keeps the cost in untouched containers to one word.
+/// A clone copies the actual storage but does not allocate another lookup table:
+/// snapshots used by meshing, networking and saving only read their palettes.
+#[derive(Debug, Default)]
+struct PaletteLookup(Option<Box<PaletteIndex>>);
+impl Clone for PaletteLookup {
+    fn clone(&self) -> Self {
+        Self::default()
+    }
+}
+impl PaletteLookup {
+    #[cold]
+    #[inline(never)]
+    fn build(list: &[u32], bits: u8) -> Box<PaletteIndex> {
+        let mut index = PaletteIndex::new(1usize << bits);
+        for (id, &value) in list.iter().enumerate() {
+            index.insert(id, value, |id| list[id]);
+        }
+        Box::new(index)
+    }
+    #[inline]
+    fn get(&mut self, list: &[u32], bits: u8, value: u32, admit: bool) -> Option<usize> {
+        if !admit && self.0.is_none() {
+            return list.iter().position(|&v| v == value);
+        }
+        self.0
+            .get_or_insert_with(|| Self::build(list, bits))
+            .get(value, |id| list[id])
+    }
+    fn inserted(&mut self, list: &[u32]) {
+        if let Some(index) = &mut self.0 {
+            let id = list.len() - 1;
+            index.insert(id, list[id], |id| list[id]);
+        }
+    }
+    fn heap_bytes(&self) -> usize {
+        self.0.as_ref().map_or(0, |index| {
+            std::mem::size_of::<PaletteIndex>() + index.heap_bytes()
+        })
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct PalettedContainer {
     strategy: Strategy,
@@ -430,6 +475,7 @@ pub struct PalettedContainer {
     identity: Identity,
     saved_nbt: OnceLock<Saved>,
     packed_once: Seen,
+    lookup: PaletteLookup,
 }
 impl PalettedContainer {
     /// `(uid, edits)`: equal to an earlier answer only if this is the same container and none of
@@ -449,6 +495,7 @@ impl PalettedContainer {
             identity: Identity::default(),
             saved_nbt: OnceLock::new(),
             packed_once: Seen::default(),
+            lookup: PaletteLookup::default(),
         }
     }
     pub fn strategy(&self) -> Strategy {
@@ -631,10 +678,24 @@ impl PalettedContainer {
             Palette::Single(v) if *v == value => 0,
             Palette::Single(_) => self.resize(1, value),
             Palette::List(list) => {
-                if let Some(id) = list.iter().position(|&v| v == value) {
+                let id = if list.len() <= 16 {
+                    list.iter().position(|&v| v == value)
+                } else if list[0] == value {
+                    // Clearing to the first palette value needs no hash, and
+                    // does not earn an index when these are the only edits.
+                    Some(0)
+                } else {
+                    // A snapshot copied for one block edit should only pay for
+                    // that edit. Identity's counter starts over on clone, so no
+                    // extra admission counter or lookup allocation is needed.
+                    self.lookup
+                        .get(list, self.bits, value, self.identity.edits >= 16)
+                };
+                if let Some(id) = id {
                     id
                 } else if list.len() < 1 << self.bits {
                     list.push(value);
+                    self.lookup.inserted(list);
                     list.len() - 1
                 } else {
                     self.resize(self.bits + 1, value)
@@ -655,48 +716,62 @@ impl PalettedContainer {
             Config::List(_) => Palette::List(Vec::new()),
             Config::Global => Palette::Global,
         };
-        let mut words = vec![0u64; storage_len(storage_bits, entries)];
-        let id_in = |palette: &mut Palette, value: u32| -> u32 {
+        let mut lookup = PaletteLookup::default();
+        let mut id_in = |palette: &mut Palette, value: u32| -> u32 {
             match palette {
                 Palette::Single(_) => 0,
-                Palette::List(list) => match list.iter().position(|&v| v == value) {
+                Palette::List(list) => match if list.len() <= 16 {
+                    list.iter().position(|&v| v == value)
+                } else {
+                    lookup.get(list, storage_bits, value, true)
+                } {
                     Some(id) => id as u32,
                     None => {
                         list.push(value);
+                        lookup.inserted(list);
                         list.len() as u32 - 1
                     }
                 },
                 Palette::Global => value,
             }
         };
-        if let Palette::Single(only) = self.palette {
-            let id = id_in(&mut palette, only);
-            if storage_bits > 0 && id != 0 {
-                for i in 0..entries {
-                    write(&mut words, storage_bits, i, id);
+        let words = match &self.palette {
+            Palette::Single(only) => {
+                let id = id_in(&mut palette, *only);
+                if id == 0 {
+                    vec![0; storage_len(storage_bits, entries)]
+                } else {
+                    pack_words(storage_bits, entries, std::iter::repeat(id))
                 }
             }
-        } else {
-            let (mut last_old, mut new_id) = (u32::MAX, 0);
-            for i in 0..entries {
-                let old = read(&self.words, self.bits, i);
-                if old != last_old {
-                    last_old = old;
-                    let value = match &self.palette {
-                        Palette::List(list) => list[old as usize],
-                        _ => old,
-                    };
-                    new_id = id_in(&mut palette, value);
-                }
-                if storage_bits > 0 {
-                    write(&mut words, storage_bits, i, new_id);
-                }
+            Palette::List(old_list) => {
+                // A local palette has at most 256 slots. Resolve each old id
+                // only on its first appearance, preserving vanilla's first-use
+                // palette order while also merging imported duplicate values.
+                // The resulting words are assembled once rather than read and
+                // rewritten for each individual cell.
+                let mut remap = [u32::MAX; 256];
+                pack_words(
+                    storage_bits,
+                    entries,
+                    (0..entries).map(|i| {
+                        let old = read(&self.words, self.bits, i) as usize;
+                        if remap[old] == u32::MAX {
+                            remap[old] = id_in(&mut palette, old_list[old]);
+                        }
+                        remap[old]
+                    }),
+                )
             }
-        }
+            // Global palettes already address the registry directly and never
+            // call onResize from id_for.
+            Palette::Global => unreachable!("global palettes do not grow"),
+        };
         let id = id_in(&mut palette, last);
         self.palette = palette;
         self.bits = storage_bits;
         self.words = words;
+        self.lookup = lookup;
         id as usize
     }
     #[inline(always)]
@@ -882,6 +957,7 @@ impl PalettedContainer {
                 palette: Palette::List(palette),
                 saved_nbt: OnceLock::new(),
                 packed_once: Seen::default(),
+                lookup: PaletteLookup::default(),
             },
             Config::Global => {
                 let bits = strategy.global_bits;
@@ -893,6 +969,7 @@ impl PalettedContainer {
                     palette: Palette::Global,
                     saved_nbt: OnceLock::new(),
                     packed_once: Seen::default(),
+                    lookup: PaletteLookup::default(),
                 }
             }
         }
@@ -934,6 +1011,7 @@ impl PalettedContainer {
                     identity: Identity::default(),
                     saved_nbt: OnceLock::new(),
                     packed_once: Seen::default(),
+                    lookup: PaletteLookup::default(),
                 };
                 container.check_indices()?;
                 Ok(container)
@@ -946,6 +1024,7 @@ impl PalettedContainer {
                 identity: Identity::default(),
                 saved_nbt: OnceLock::new(),
                 packed_once: Seen::default(),
+                lookup: PaletteLookup::default(),
             }),
         }
     }
@@ -1232,6 +1311,7 @@ impl PalettedContainer {
                 palette: Palette::List(palette),
                 saved_nbt: OnceLock::new(),
                 packed_once: Seen::default(),
+                lookup: PaletteLookup::default(),
             };
             container.check_indices()?;
             return Ok(container);
@@ -1299,7 +1379,7 @@ impl PalettedContainer {
         }
         (0..entries).any(|i| matching[self.raw(i)])
     }
-    /// Heap bytes held by the palette, the storage, and this container's share
+    /// Heap bytes held by the palette, storage, mutation index, and this container's share
     /// of any cached canonical saved palette: clones share one entry, and each
     /// counts its charge divided by the number of containers holding it, so
     /// summing them counts the entry once.
@@ -1310,9 +1390,10 @@ impl PalettedContainer {
                 Saved::Owned(saved) => saved.charge / Arc::strong_count(saved),
             })
     }
-    /// Heap bytes held by the palette and the storage.
+    /// Heap bytes held by the palette, packed storage and mutation index.
     fn storage_heap_bytes(&self) -> usize {
         self.words.capacity() * 8
+            + self.lookup.heap_bytes()
             + match &self.palette {
                 Palette::List(list) => list.capacity() * 4,
                 _ => 0,

@@ -1,4 +1,6 @@
 use super::*;
+#[path = "mutation_tests.rs"]
+mod mutation_tests;
 const BLOCKS: Strategy = Strategy::blocks(16);
 
 /// A container whose palette keeps a value no cell uses, so its own storage is
@@ -606,6 +608,7 @@ fn index_check_matches_an_entry_by_entry_scan() {
             identity: Identity::default(),
             saved_nbt: OnceLock::new(),
             packed_once: Seen::default(),
+            lookup: PaletteLookup::default(),
         };
         match (container.check_indices(), scan(strategy, bits, len, words)) {
             (Ok(()), Ok(())) => {}
@@ -722,6 +725,7 @@ fn saved_validation_matches_entrywise_reference() {
                 identity: Identity::default(),
                 saved_nbt: OnceLock::new(),
                 packed_once: Seen::default(),
+                lookup: PaletteLookup::default(),
             },
             _ => PalettedContainer::build(strategy, palette, &ids),
         })
@@ -1032,6 +1036,7 @@ fn global_uniform(value: u32) -> PalettedContainer {
         identity: Identity::default(),
         saved_nbt: OnceLock::new(),
         packed_once: Seen::default(),
+        lookup: PaletteLookup::default(),
     }
 }
 /// Sections saved from a column: one value (a single palette, and a list

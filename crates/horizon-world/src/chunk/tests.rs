@@ -285,8 +285,28 @@ fn baseline_set(
     Ok(old)
 }
 
-/// `main`'s `fill_run`, unchanged except that it writes through `set`
-/// (checked against `baseline_set` above) instead of that file's own copy.
+/// The original linear lookup, independent of the production inverse index.
+fn baseline_id_in(
+    palette: &[BlockStateId],
+    counts: &[u16],
+    last: &mut Option<(BlockStateId, u32)>,
+    state: BlockStateId,
+) -> Option<u32> {
+    if let Some((seen, id)) = *last
+        && seen == state
+        && counts[id as usize] != 0
+    {
+        return Some(id);
+    }
+    let id = palette
+        .iter()
+        .zip(counts)
+        .position(|(&v, &count)| count != 0 && v == state)? as u32;
+    *last = Some((state, id));
+    Some(id)
+}
+
+/// The original `fill_run`, using the independent set/lookup references.
 fn reference_fill_run(
     section: &mut BlockSection<'_>,
     x: i32,
@@ -296,6 +316,7 @@ fn reference_fill_run(
     state: BlockStateId,
     air: BlockStateId,
 ) -> io::Result<u16> {
+    section.lookup = None;
     if !(0..16).contains(&x)
         || !(0..16).contains(&z)
         || len <= 0
@@ -307,11 +328,12 @@ fn reference_fill_run(
     let index = |y: i32| ((y as usize) << 8) | ((z as usize) << 4) | x as usize;
     let top = y_start + len - 1;
     let mut added = 0u16;
-    let old = section.set(index(top), state)?;
+    let old = baseline_set(section, index(top), state)?;
     if old == air {
         added += 1;
     }
-    let Some(id) = id_in(&section.palette, &section.counts, &mut section.last, state) else {
+    let Some(id) = baseline_id_in(&section.palette, &section.counts, &mut section.last, state)
+    else {
         return Ok(added);
     };
     let Some(storage) = section.storage.as_mut() else {
@@ -564,6 +586,101 @@ fn lookups_do_not_revive_freed_palette_slots() {
     assert_eq!(section.get(3).unwrap(), BlockStateId(3));
 }
 
+#[test]
+fn large_section_recycling_and_compaction_preserve_cells_and_saved_data() {
+    let registry = benchmark_registry(2048);
+    let mut section = BlockSection::uniform(BlockStateId(0), &registry).unwrap();
+    let mut reference = BlockSection::uniform(BlockStateId(0), &registry).unwrap();
+    // Both singleton replacements and states with many live occurrences:
+    // the former replaces a slot in place, the latter can free and reuse it.
+    let mut edits = Vec::new();
+    for i in 0..4096 {
+        edits.push((i, (i % 512) as u32));
+    }
+    for i in 0..512 {
+        edits.push((i, 512 + i as u32));
+    }
+    for i in 0..512 {
+        edits.push((i, 1024 + i as u32));
+    }
+    for i in 512..4096 {
+        edits.push((i, (i % 31) as u32));
+    }
+    for (step, (i, value)) in edits.into_iter().enumerate() {
+        assert_eq!(
+            section.set(i, BlockStateId(value)).unwrap(),
+            baseline_set(&mut reference, i, BlockStateId(value)).unwrap()
+        );
+        if step % 701 == 0 {
+            assert_eq!(section.to_nbt().unwrap(), reference.to_nbt().unwrap());
+            section.compact().unwrap();
+            reference.compact().unwrap();
+        }
+    }
+    assert_eq!(section.to_nbt().unwrap(), reference.to_nbt().unwrap());
+    assert_blocks(&section, &reference, "indexed edits and compaction");
+    let loaded = BlockSection::from_nbt(&section.to_nbt().unwrap(), &registry).unwrap();
+    assert_blocks(&loaded, &reference, "save/load after slot recycling");
+    // Invalid writes must not poison the index or mutate the saved section.
+    let unchanged = section.to_nbt().unwrap();
+    assert!(section.set(4096, BlockStateId(0)).is_err());
+    assert!(section.set(0, BlockStateId(2048)).is_err());
+    assert_eq!(section.to_nbt().unwrap(), unchanged);
+}
+
+#[test]
+fn vertical_fills_retire_and_reuse_indexed_states() {
+    let registry = benchmark_registry(1024);
+    let air = BlockStateId(0);
+    let mut section = BlockSection::uniform(air, &registry).unwrap();
+    let mut cells = vec![air; 4096];
+    // One state per vertical column. A whole-column fill removes every
+    // occurrence of one old state through the optimized word-run path.
+    for (i, cell) in cells.iter_mut().enumerate() {
+        *cell = BlockStateId((i % 256) as u32);
+        section.set(i, *cell).unwrap();
+    }
+    for round in 0..3 {
+        for column in 0..256 {
+            let value = BlockStateId(if round == 2 {
+                0
+            } else {
+                256 + column + 256 * round
+            });
+            let expected_air = (0..16)
+                .filter(|&y| cells[y * 256 + column as usize] == air)
+                .count() as u16;
+            let added = section
+                .fill_run(
+                    (column % 16) as i32,
+                    0,
+                    (column / 16) as i32,
+                    16,
+                    value,
+                    air,
+                )
+                .unwrap();
+            assert_eq!(added, expected_air);
+            for y in 0..16 {
+                cells[y * 256 + column as usize] = value;
+            }
+        }
+        for (i, &expected) in cells.iter().enumerate() {
+            assert_eq!(section.get(i).unwrap(), expected);
+        }
+        section.compact().unwrap();
+    }
+    assert_eq!(section.storage_bits(), 0);
+    assert_eq!(section.get(4095).unwrap(), air);
+    // A collapsed section must support growing and recycling again.
+    for i in 0..128 {
+        assert_eq!(section.set(i, BlockStateId(i as u32 + 1)).unwrap(), air);
+    }
+    for i in 0..128 {
+        assert_eq!(section.get(i).unwrap(), BlockStateId(i as u32 + 1));
+    }
+}
+
 /// `set` and `get` against the pre-optimization implementations, on the same
 /// edit stream. The result is checked before timing; 51 measured rounds
 /// alternate order and report the median and best nanosecond-per-operation.
@@ -720,10 +837,13 @@ fn baseline_section_compact(section: &mut BlockSection<'_>) -> io::Result<()> {
     let values: Vec<_> = (0..4096).map(|i| section.get(i).unwrap()).collect();
     section.palette.clear();
     section.last = None;
+    section.lookup = None;
     section.counts.clear();
     section.free.clear();
     for state in &values {
-        if let Some(id) = id_in(&section.palette, &section.counts, &mut section.last, *state) {
+        if let Some(id) =
+            baseline_id_in(&section.palette, &section.counts, &mut section.last, *state)
+        {
             section.counts[id as usize] += 1;
         } else {
             section.palette.push(*state);
@@ -738,7 +858,7 @@ fn baseline_section_compact(section: &mut BlockSection<'_>) -> io::Result<()> {
         let mut storage = PackedStorage::new(bits, 4096).map_err(|e| invalid(e.to_string()))?;
         let mut last = None;
         for (i, state) in values.iter().enumerate() {
-            let id = id_in(&section.palette, &section.counts, &mut last, *state).unwrap();
+            let id = baseline_id_in(&section.palette, &section.counts, &mut last, *state).unwrap();
             storage.set(i, id).unwrap();
         }
         Some(storage)

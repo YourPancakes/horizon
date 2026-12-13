@@ -2,6 +2,7 @@
 //! run block behavior, lighting, heightmaps, neighbor updates or scheduled ticks.
 pub use crate::block_state_properties::BlockProperties;
 use horizon_core::{
+    paletted::PaletteIndex,
     position::{BlockPos, ChunkPos},
     storage::PackedStorage,
     ticks::{ChunkTicks, SavedTick, TickTypeId},
@@ -488,13 +489,15 @@ impl ChunkData {
 
 /// Resident section: 4,096 blocks stored as numeric palette entries. Uniform
 /// sections have no word array; property strings live in the shared registry.
-/// Palettes are almost always tiny, so a local id is a scan of that vector
-/// (the resident container does the same) with the last lookup cached: a run
-/// of one state costs a compare, and no section allocates a hash table.
+/// Tiny palettes use a scan, with the last lookup cached for runs. Larger
+/// palettes use the same compact inverse index as resident block containers;
+/// only live slots are indexed because generation recycles unused slots.
+#[inline(always)]
 fn id_in(
     palette: &[BlockStateId],
     counts: &[u16],
     last: &mut Option<(BlockStateId, u32)>,
+    lookup: &mut Option<Box<PaletteIndex>>,
     state: BlockStateId,
 ) -> Option<u32> {
     if let Some((seen, id)) = *last
@@ -503,15 +506,35 @@ fn id_in(
     {
         return Some(id);
     }
-    // A dead slot is still on `free`; reviving it without removing it there
-    // would let the next new state overwrite it. Only live slots count.
-    let id = palette
-        .iter()
-        .zip(counts)
-        .position(|(&v, &count)| count != 0 && v == state)? as u32;
+    let id = if palette.len() > 16 {
+        let index = lookup.get_or_insert_with(|| build_palette_index(palette, counts));
+        index.get(state.0, |i| palette[i].0)? as u32
+    } else {
+        // A dead slot is still on `free`; reviving it without removing it
+        // there would let the next new state silently overwrite it.
+        palette
+            .iter()
+            .zip(counts)
+            .position(|(&v, &count)| count != 0 && v == state)? as u32
+    };
     *last = Some((state, id));
     Some(id)
 }
+
+/// Keep allocation and the full palette walk out of the small-palette and
+/// repeated-value path, which generation uses for most ordinary terrain.
+#[cold]
+#[inline(never)]
+fn build_palette_index(palette: &[BlockStateId], counts: &[u16]) -> Box<PaletteIndex> {
+    let mut index = PaletteIndex::new(palette.len());
+    for (id, (&value, &count)) in palette.iter().zip(counts).enumerate() {
+        if count != 0 {
+            index.insert(id, value.0, |i| palette[i].0);
+        }
+    }
+    Box::new(index)
+}
+
 #[cold]
 /// `CompoundTag.getIntOr(name, 0)`: the tag as Java's `Tag.asInt` reads it,
 /// which is any integer tag, or 0.
@@ -530,6 +553,7 @@ fn out_of_bounds() -> io::Error {
 pub struct BlockSection<'r> {
     palette: Vec<BlockStateId>,
     last: Option<(BlockStateId, u32)>,
+    lookup: Option<Box<PaletteIndex>>,
     counts: Vec<u16>,
     free: Vec<u32>,
     storage: Option<PackedStorage>,
@@ -537,14 +561,17 @@ pub struct BlockSection<'r> {
     extra: Compound,
 }
 impl<'r> BlockSection<'r> {
-    /// The section's heap bytes: its packed storage, and its palette, counts
-    /// and free list (`horizon-ctl memory`; extra NBT not counted).
+    /// The section's heap bytes: its packed storage, and its palette, counts,
+    /// free list and mutation index (`horizon-ctl memory`; extra NBT not counted).
     pub fn heap_bytes(&self) -> [usize; 2] {
         [
             self.storage.as_ref().map_or(0, PackedStorage::heap_bytes),
             self.palette.capacity() * std::mem::size_of::<BlockStateId>()
                 + self.counts.capacity() * std::mem::size_of::<u16>()
-                + self.free.capacity() * std::mem::size_of::<u32>(),
+                + self.free.capacity() * std::mem::size_of::<u32>()
+                + self.lookup.as_ref().map_or(0, |index| {
+                    std::mem::size_of::<PaletteIndex>() + index.heap_bytes()
+                }),
         ]
     }
     /// Bits per block of its packed storage, 0 for a single-state section.
@@ -561,6 +588,7 @@ impl<'r> BlockSection<'r> {
         Ok(Self {
             palette: vec![state],
             last: Some((state, 0)),
+            lookup: None,
             counts: vec![4096],
             free: Vec::new(),
             storage: None,
@@ -666,15 +694,29 @@ impl<'r> BlockSection<'r> {
         if old == state {
             return Ok(old);
         }
-        let id = match id_in(&self.palette, &self.counts, &mut self.last, state) {
+        let mut inserted = false;
+        let id = match id_in(
+            &self.palette,
+            &self.counts,
+            &mut self.last,
+            &mut self.lookup,
+            state,
+        ) {
             Some(id) => id,
             None if self.counts[old_id as usize] == 1 => {
                 // Replacing the last occurrence can reuse its slot without repacking.
+                if let Some(index) = &mut self.lookup {
+                    index.remove(old.0, |i| self.palette[i].0);
+                }
                 self.palette[old_id as usize] = state;
+                if let Some(index) = &mut self.lookup {
+                    index.insert(old_id as usize, state.0, |i| self.palette[i].0);
+                }
                 self.last = Some((state, old_id));
                 return Ok(old);
             }
             None => {
+                inserted = true;
                 if let Some(id) = self.free.pop() {
                     self.palette[id as usize] = state;
                     self.last = Some((state, id));
@@ -698,6 +740,18 @@ impl<'r> BlockSection<'r> {
                 }
             }
         };
+        if inserted {
+            if self
+                .lookup
+                .as_ref()
+                .is_some_and(|index| self.palette.len() > index.capacity())
+            {
+                // The next non-repeated lookup rebuilds for the larger palette.
+                self.lookup = None;
+            } else if let Some(index) = &mut self.lookup {
+                index.insert(id as usize, state.0, |i| self.palette[i].0);
+            }
+        }
         self.storage.as_mut().unwrap().write_at(slot, id);
         // Both counts are read once and written back once: the two checks below
         // use the values this call produced.
@@ -706,6 +760,9 @@ impl<'r> BlockSection<'r> {
         let new_count = self.counts[id as usize] + 1;
         self.counts[id as usize] = new_count;
         if old_count == 0 {
+            if let Some(index) = &mut self.lookup {
+                index.remove(old.0, |i| self.palette[i].0);
+            }
             self.free.push(old_id);
             if self.last == Some((old, old_id)) {
                 self.last = None;
@@ -717,6 +774,7 @@ impl<'r> BlockSection<'r> {
             self.counts = vec![4096];
             self.free.clear();
             self.storage = None;
+            self.lookup = None;
         }
         Ok(old)
     }
@@ -751,13 +809,26 @@ impl<'r> BlockSection<'r> {
         if old == air {
             added += 1;
         }
-        let Some(id) = id_in(&self.palette, &self.counts, &mut self.last, state) else {
+        let Some(id) = id_in(
+            &self.palette,
+            &self.counts,
+            &mut self.last,
+            &mut self.lookup,
+            state,
+        ) else {
             return Ok(added);
         };
         // Ids are unique among live palette slots, so a cell already holds
         // `state` exactly when it holds `id`, and held `air` exactly when it
         // held `air_id` (written as a sentinel: no slot is that large).
-        let air_id = id_in(&self.palette, &self.counts, &mut self.last, air).unwrap_or(u32::MAX);
+        let air_id = id_in(
+            &self.palette,
+            &self.counts,
+            &mut self.last,
+            &mut self.lookup,
+            air,
+        )
+        .unwrap_or(u32::MAX);
         let head = index(top);
         // A run in one column moves 256 entries per Y. While a word holds a
         // whole number of those steps (every width generation produces: 1, 2, 4,
@@ -786,6 +857,7 @@ impl<'r> BlockSection<'r> {
         let free = &mut self.free;
         let last = &mut self.last;
         let palette = &self.palette;
+        let lookup = &mut self.lookup;
         // `counts[id]` is read nowhere in the loop, so its shares are added up.
         let mut gained = 0u16;
         let mut run = self
@@ -809,6 +881,9 @@ impl<'r> BlockSection<'r> {
                 added += 1;
             }
             if old_count == 0 {
+                if let Some(index) = lookup {
+                    index.remove(palette[old_id as usize].0, |i| palette[i].0);
+                }
                 free.push(old_id);
                 if *last == Some((palette[old_id as usize], old_id)) {
                     *last = None;
@@ -822,6 +897,7 @@ impl<'r> BlockSection<'r> {
             self.counts = vec![4096];
             self.free.clear();
             self.storage = None;
+            self.lookup = None;
         }
         Ok(added)
     }
@@ -862,6 +938,7 @@ impl<'r> BlockSection<'r> {
         self.palette = new_palette;
         self.counts = new_counts;
         self.free.clear();
+        self.lookup = None;
         Ok(())
     }
     pub fn to_nbt(&self) -> io::Result<Tag> {
